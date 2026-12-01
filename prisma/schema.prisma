@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+enum AdFormat {
+  BANNER
+  POPUP
+  VIDEO
+  SPONSORED
+  SIDE
+}
+
+enum MobileHomeStatus {
+  IN_USE
+  AVAILABLE
+  UNDER_REPAIR
+  FOR_SALE
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Manufacturer {
+  id            String         @id @default(cuid())
+  name          String
+  logoUrl       String?
+  description   String?
+  address       String?
+  phone         String?
+  email         String?
+  websiteUrl    String?
+  specialties   String?
+  strengths     String?
+  serviceAreas  String?
+  warranty      String?
+  afterSales    String?
+  leadTime      String?
+  sponsored     Boolean        @default(false)
+  products      Product[]
+  mobileHomes   MobileHome[]
+  quoteRequests QuoteRequest[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Product {
+  id             String         @id @default(cuid())
+  name           String
+  manufacturerId String
+  manufacturer   Manufacturer   @relation(fields: [manufacturerId], references: [id])
+  categoryId     String?
+  category       Category?      @relation(fields: [categoryId], references: [id])
+  priceYen       Int?
+  lengthMm       Int?
+  widthMm        Int?
+  heightMm       Int?
+  surfaceM2      Float?
+  weightKg       Int?
+  chassisType    String?
+  materials      String?
+  insulation     String?
+  floorPlanUrl   String?
+  customization  String?
+  warranty       String?
+  delivery       String?
+  specs          Json?
+  mediaUrls      String[]
+  sponsored      Boolean        @default(false)
+  mobileHomes    MobileHome[]
+  quoteRequests  QuoteRequest[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Advertiser {
+  id        String          @id @default(cuid())
+  name      String
+  contact   String?
+  email     String?
+  ads       Advertisement[]
+  createdAt DateTime        @default(now())
+}
+
+model Advertisement {
+  id           String     @id @default(cuid())
+  advertiserId String
+  advertiser   Advertiser @relation(fields: [advertiserId], references: [id])
+  format       AdFormat
+  position     String
+  mediaUrl     String?
+  linkUrl      String
+  pages        String[]
+  startsAt     DateTime
+  endsAt       DateTime?
+  active       Boolean    @default(true)
+  impressions  Int        @default(0)
+  clicks       Int        @default(0)
+  createdAt    DateTime   @default(now())
+}
+
+model QuoteRequest {
+  id             String        @id @default(cuid())
+  fullName       String
+  email          String
+  phone          String?
+  prefecture     String?
+  productId      String?
+  product        Product?      @relation(fields: [productId], references: [id])
+  manufacturerId String?
+  manufacturer   Manufacturer? @relation(fields: [manufacturerId], references: [id])
+  budgetYen      Int?
+  usage          String?
+  message        String?
+  consent        Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+}
+
+// Étape 2 du projet : chaque maison mobile reçoit un identifiant MOVAH (MH-000001)
+model MobileHome {
+  id             String           @id @default(cuid())
+  unitNumber     Int              @unique @default(autoincrement())
+  manufacturerId String
+  manufacturer   Manufacturer     @relation(fields: [manufacturerId], references: [id])
+  productId      String?
+  product        Product?         @relation(fields: [productId], references: [id])
+  status         MobileHomeStatus @default(AVAILABLE)
+  location       String?
+  purchasedAt    DateTime?
+  createdAt      DateTime         @default(now())
+}

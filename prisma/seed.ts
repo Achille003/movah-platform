@@ -4,6 +4,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { categories, manufacturers, products } from "../src/data/catalog";
+import ja from "../src/i18n/messages/ja";
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DIRECT_URL ?? process.env.DATABASE_URL }),
@@ -14,8 +15,8 @@ async function main() {
   for (const c of categories) {
     const row = await prisma.category.upsert({
       where: { slug: c.id },
-      update: { name: c.label },
-      create: { slug: c.id, name: c.label },
+      update: { name: ja.categories[c.id] },
+      create: { slug: c.id, name: ja.categories[c.id] },
     });
     catIds[c.id] = row.id;
   }

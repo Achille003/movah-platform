@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { WifiOff } from "lucide-react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("online", cb);
@@ -17,11 +18,12 @@ export function useIsOffline() {
 
 export default function OfflineBanner() {
   const offline = useIsOffline();
+  const { t } = useI18n();
   if (!offline) return null;
   return (
     <div className="flex items-center justify-center gap-2 bg-movah-red px-4 py-1.5 text-xs font-bold text-white" role="status">
       <WifiOff className="size-3.5" />
-      オフラインです。保存済みの情報を表示しています。
+      {t("offline.banner")}
     </div>
   );
 }

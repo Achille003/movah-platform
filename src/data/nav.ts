@@ -1,9 +1,10 @@
+// `key` = clé de traduction dans src/i18n/messages/*.ts (section "nav")
 export const navItems = [
-  { href: "/", label: "ホーム" },
-  { href: "/products", label: "モバイルハウスを探す" },
-  { href: "/manufacturers", label: "メーカー一覧" },
-  { href: "/compare", label: "比較する" },
-  { href: "/simulator", label: "費用シミュレーター" },
-  { href: "/about", label: "MOVAHについて" },
-  { href: "/contact", label: "お問い合わせ" },
-];
+  { href: "/", key: "nav.home" },
+  { href: "/products", key: "nav.products" },
+  { href: "/manufacturers", key: "nav.manufacturers" },
+  { href: "/compare", key: "nav.compare" },
+  { href: "/simulator", key: "nav.simulator" },
+  { href: "/about", key: "nav.about" },
+  { href: "/contact", key: "nav.contact" },
+] as const;

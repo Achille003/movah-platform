@@ -9,6 +9,7 @@ import CompareBar from "@/components/CompareBar";
 import RegisterSW from "@/components/RegisterSW";
 import OfflineBanner from "@/components/OfflineBanner";
 import { InstallBanner } from "@/components/InstallPrompt";
+import { I18nProvider } from "@/i18n/I18nProvider";
 
 const okomito = localFont({
   src: "../fonts/Okomito-Medium.otf",
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ja" className={`${okomito.variable} ${notoSansJP.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <I18nProvider>
         <CompareProvider>
           <OfflineBanner />
           <Header />
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <InstallBanner />
           <RegisterSW />
         </CompareProvider>
+        </I18nProvider>
       </body>
     </html>
   );

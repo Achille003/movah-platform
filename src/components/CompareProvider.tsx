@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useSyncExternalStore } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const MAX_COMPARE = 4;
 const KEY = "movah-compare";
@@ -43,6 +44,7 @@ const CompareContext = createContext<Ctx | null>(null);
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
   const ids = useSyncExternalStore(subscribe, read, () => EMPTY);
+  const { t } = useI18n();
 
   const value: Ctx = {
     ids,
@@ -50,7 +52,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     toggle: (id) => {
       if (ids.includes(id)) write(ids.filter((x) => x !== id));
       else if (ids.length < MAX_COMPARE) write([...ids, id]);
-      else alert(`比較できるのは最大${MAX_COMPARE}件までです。`);
+      else alert(t("common.maxCompare", { max: MAX_COMPARE }));
     },
     remove: (id) => write(ids.filter((x) => x !== id)),
     clear: () => write([]),

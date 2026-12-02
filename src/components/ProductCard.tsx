@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Check, Plus } from "lucide-react";
 import { useCompare } from "./CompareProvider";
 import HouseVisual from "./HouseVisual";
-import { categoryLabel, formatYen, getManufacturer, show, type Product } from "@/data/catalog";
+import { getManufacturer, type Product } from "@/data/catalog";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { has, toggle } = useCompare();
+  const { t, td, show, price } = useI18n();
   const maker = getManufacturer(product.manufacturerId);
   const selected = has(product.id);
 
@@ -27,7 +29,7 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </div>
         <span className="absolute right-3 bottom-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold">
-          {categoryLabel(product.category)}
+          {t(`categories.${product.category}`)}
         </span>
       </Link>
 
@@ -36,25 +38,25 @@ export default function ProductCard({ product }: { product: Product }) {
           {maker?.name}
         </Link>
         <Link href={`/products/${product.id}`}>
-          <h3 className="mt-1 text-lg leading-snug font-black group-hover:underline">{product.name}</h3>
+          <h3 className="mt-1 text-lg leading-snug font-black group-hover:underline">{td(product.name)}</h3>
         </Link>
         <p className="mt-2 text-2xl font-black">
-          {formatYen(product.priceJpy)}
-          <span className="ml-1 text-xs font-normal text-movah-wine/60">〜 {product.priceNote}</span>
+          {price(product.priceJpy)}
+          <span className="ml-1 text-xs font-normal text-movah-wine/60">〜 {td(product.priceNote)}</span>
         </p>
         <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <div className="rounded-lg bg-movah-rose/60 p-2">
-            <dt className="text-movah-wine/60">面積</dt>
+            <dt className="text-movah-wine/60">{t("common.area")}</dt>
             <dd className="font-bold">{show(product.areaM2, " m²")}</dd>
           </div>
           <div className="rounded-lg bg-movah-rose/60 p-2">
-            <dt className="text-movah-wine/60">定員</dt>
+            <dt className="text-movah-wine/60">{t("common.capacity")}</dt>
             <dd className="font-bold">{show(product.capacity)}</dd>
           </div>
         </dl>
         <div className="mt-auto flex gap-2 pt-4">
           <Link href={`/products/${product.id}`} className="btn-outline flex-1 px-3! py-2!">
-            詳細
+            {t("common.details")}
           </Link>
           <button
             onClick={() => toggle(product.id)}
@@ -62,7 +64,7 @@ export default function ProductCard({ product }: { product: Product }) {
             aria-pressed={selected}
           >
             {selected ? <Check className="size-4" /> : <Plus className="size-4" />}
-            {selected ? "比較中" : "比較に追加"}
+            {selected ? t("common.inCompare") : t("common.addToCompare")}
           </button>
         </div>
       </div>

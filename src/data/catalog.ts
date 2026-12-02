@@ -6,21 +6,17 @@
 export type CategoryId = "trailer" | "tiny" | "unit" | "cabin";
 export type UsageId = "residence" | "villa" | "glamping" | "office" | "shop" | "pet" | "disaster";
 
-export const categories: { id: CategoryId; label: string; description: string }[] = [
-  { id: "trailer", label: "トレーラーハウス", description: "車台（シャーシ）に載った移動可能な住まい" },
-  { id: "tiny", label: "タイニーハウス", description: "小さく軽量で牽引しやすい小屋" },
-  { id: "unit", label: "ユニットハウス", description: "工場で製作し、トラックで運ぶ箱型の建物" },
-  { id: "cabin", label: "モバイルキャビン", description: "移設可能な木造キャビン" },
-];
+// Libellés traduits : src/i18n/messages/* (sections "categories" et "usages").
+export const categories: { id: CategoryId }[] = [{ id: "trailer" }, { id: "tiny" }, { id: "unit" }, { id: "cabin" }];
 
-export const usages: { id: UsageId; label: string; icon: string }[] = [
-  { id: "residence", label: "住まい・セカンドハウス", icon: "🏠" },
-  { id: "villa", label: "別荘・週末住宅", icon: "🌲" },
-  { id: "glamping", label: "グランピング・宿泊施設", icon: "⛺" },
-  { id: "office", label: "事務所・ワークスペース", icon: "💼" },
-  { id: "shop", label: "店舗・カフェ", icon: "☕" },
-  { id: "pet", label: "ペットと暮らす", icon: "🐾" },
-  { id: "disaster", label: "防災・仮設住宅", icon: "🛟" },
+export const usages: { id: UsageId; icon: string }[] = [
+  { id: "residence", icon: "🏠" },
+  { id: "villa", icon: "🌲" },
+  { id: "glamping", icon: "⛺" },
+  { id: "office", icon: "💼" },
+  { id: "shop", icon: "☕" },
+  { id: "pet", icon: "🐾" },
+  { id: "disaster", icon: "🛟" },
 ];
 
 export type Manufacturer = {
@@ -403,8 +399,6 @@ export const products: Product[] = [
   },
 ];
 
-export const NA = "未登録";
-
 export function getManufacturer(id: string) {
   return manufacturers.find((m) => m.id === id);
 }
@@ -417,26 +411,9 @@ export function productsOf(manufacturerId: string) {
   return products.filter((p) => p.manufacturerId === manufacturerId);
 }
 
-export function categoryLabel(id: CategoryId) {
-  return categories.find((c) => c.id === id)?.label ?? id;
-}
-
-export function usageLabel(id: UsageId) {
-  return usages.find((u) => u.id === id)?.label ?? id;
-}
-
-export function formatYen(v: number | null) {
-  if (v == null) return NA;
-  return `${Math.round(v / 10_000).toLocaleString("ja-JP")}万円`;
-}
-
+/** « L347 × W245 × H345 cm », ou null si aucune dimension. */
 export function formatDims(p: Product) {
-  if (p.lengthCm == null && p.widthCm == null && p.heightCm == null) return NA;
+  if (p.lengthCm == null && p.widthCm == null && p.heightCm == null) return null;
   const f = (v: number | null) => (v == null ? "?" : v);
   return `L${f(p.lengthCm)} × W${f(p.widthCm)} × H${f(p.heightCm)} cm`;
-}
-
-export function show(v: string | number | null | undefined, unit = "") {
-  if (v == null || v === "") return NA;
-  return `${typeof v === "number" ? v.toLocaleString("ja-JP") : v}${unit}`;
 }

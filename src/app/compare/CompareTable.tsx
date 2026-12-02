@@ -4,78 +4,71 @@ import Link from "next/link";
 import { Plus, X, Trophy } from "lucide-react";
 import { useCompare, MAX_COMPARE } from "@/components/CompareProvider";
 import HouseVisual from "@/components/HouseVisual";
-import {
-  NA,
-  categoryLabel,
-  formatDims,
-  formatYen,
-  getManufacturer,
-  products,
-  show,
-  usageLabel,
-  type Manufacturer,
-  type Product,
-} from "@/data/catalog";
+import { formatDims, getManufacturer, products, type Manufacturer, type Product } from "@/data/catalog";
+import { useI18n, type I18n } from "@/i18n/I18nProvider";
 
 type Row = {
-  label: string;
-  value: (p: Product, m: Manufacturer) => string;
+  label: string; // clé de traduction
+  value: (p: Product, m: Manufacturer, i: I18n) => string;
   // Pour surligner la meilleure valeur : "min" ou "max" sur une valeur numérique.
   best?: { dir: "min" | "max"; num: (p: Product) => number | null };
 };
 
+// Titres et libellés = clés de traduction.
 const groups: { title: string; rows: Row[] }[] = [
   {
-    title: "基本情報",
+    title: "compare.gBasic",
     rows: [
-      { label: "参考価格", value: (p) => `${formatYen(p.priceJpy)}`, best: { dir: "min", num: (p) => p.priceJpy } },
-      { label: "価格条件", value: (p) => p.priceNote },
-      { label: "カテゴリー", value: (p) => categoryLabel(p.category) },
-      { label: "用途", value: (p) => p.usages.map(usageLabel).join("・") },
+      { label: "product.price", value: (p, _, i) => i.price(p.priceJpy), best: { dir: "min", num: (p) => p.priceJpy } },
+      { label: "compare.priceNote", value: (p, _, i) => i.td(p.priceNote) },
+      { label: "product.category", value: (p, _, i) => i.t(`categories.${p.category}`) },
+      { label: "products.usage", value: (p, _, i) => p.usages.map((u) => i.t(`usages.${u}`)).join(" / ") },
     ],
   },
   {
-    title: "サイズ・構造",
+    title: "compare.gSize",
     rows: [
-      { label: "サイズ", value: (p) => formatDims(p) },
-      { label: "面積", value: (p) => show(p.areaM2, " m²"), best: { dir: "max", num: (p) => p.areaM2 } },
-      { label: "重量", value: (p) => show(p.weightKg, " kg"), best: { dir: "min", num: (p) => p.weightKg } },
+      { label: "product.size", value: (p, _, i) => formatDims(p) ?? i.na },
+      { label: "common.area", value: (p, _, i) => i.show(p.areaM2, " m²"), best: { dir: "max", num: (p) => p.areaM2 } },
+      { label: "product.weight", value: (p, _, i) => i.show(p.weightKg, " kg"), best: { dir: "min", num: (p) => p.weightKg } },
       {
-        label: "m²あたり価格",
-        value: (p) => (p.priceJpy && p.areaM2 ? formatYen(p.priceJpy / p.areaM2) : NA),
+        label: "compare.pricePerM2",
+        value: (p, _, i) => (p.priceJpy && p.areaM2 ? i.price(p.priceJpy / p.areaM2) : i.na),
         best: { dir: "min", num: (p) => (p.priceJpy && p.areaM2 ? p.priceJpy / p.areaM2 : null) },
       },
-      { label: "シャーシ・構造", value: (p) => show(p.chassis) },
-      { label: "素材", value: (p) => show(p.materials) },
-      { label: "断熱", value: (p) => show(p.insulation) },
-      { label: "間取り", value: (p) => show(p.layout) },
-      { label: "定員", value: (p) => show(p.capacity) },
-      { label: "免許・牽引", value: (p) => show(p.license) },
+      { label: "product.chassis", value: (p, _, i) => i.show(p.chassis) },
+      { label: "product.materials", value: (p, _, i) => i.show(p.materials) },
+      { label: "product.insulation", value: (p, _, i) => i.show(p.insulation) },
+      { label: "product.layout", value: (p, _, i) => i.show(p.layout) },
+      { label: "common.capacity", value: (p, _, i) => i.show(p.capacity) },
+      { label: "product.license", value: (p, _, i) => i.show(p.license) },
     ],
   },
   {
-    title: "購入・サポート",
+    title: "compare.gPurchase",
     rows: [
-      { label: "カスタマイズ", value: (p) => show(p.customization) },
-      { label: "保証", value: (p, m) => show(p.warranty ?? m.warranty) },
-      { label: "納品条件", value: (p) => show(p.delivery) },
-      { label: "製作期間", value: (_, m) => show(m.leadTime) },
+      { label: "product.customization", value: (p, _, i) => i.show(p.customization) },
+      { label: "product.warranty", value: (p, m, i) => i.show(p.warranty ?? m.warranty) },
+      { label: "product.delivery", value: (p, _, i) => i.show(p.delivery) },
+      { label: "maker.leadTime", value: (_, m, i) => i.show(m.leadTime) },
     ],
   },
   {
-    title: "メーカーの強み",
+    title: "compare.gMaker",
     rows: [
-      { label: "メーカー", value: (_, m) => m.name },
-      { label: "得意分野", value: (_, m) => m.specialties.join("・") },
-      { label: "強み・特徴", value: (_, m) => m.strengths.join(" / ") },
-      { label: "対応エリア", value: (_, m) => show(m.serviceAreas) },
-      { label: "アフターサービス", value: (_, m) => show(m.afterSales) },
+      { label: "products.maker", value: (_, m, i) => i.td(m.name) },
+      { label: "compare.specialties", value: (_, m, i) => m.specialties.map(i.td).join(" / ") },
+      { label: "maker.strengths", value: (_, m, i) => m.strengths.map(i.td).join(" / ") },
+      { label: "product.serviceAreas", value: (_, m, i) => i.show(m.serviceAreas) },
+      { label: "maker.afterSales", value: (_, m, i) => i.show(m.afterSales) },
     ],
   },
 ];
 
 export default function CompareTable() {
   const { ids, toggle, remove, clear } = useCompare();
+  const i18n = useI18n();
+  const { t, td, na } = i18n;
   const [onlyDiff, setOnlyDiff] = useState(false);
   const selected = ids.map((id) => products.find((p) => p.id === id)).filter((p): p is Product => !!p);
   const candidates = products.filter((p) => !ids.includes(p.id));
@@ -84,8 +77,8 @@ export default function CompareTable() {
     return (
       <div className="container-movah py-12">
         <div className="card p-8 text-center">
-          <p className="text-lg font-black">比較するモデルを2件以上選んでください（最大{MAX_COMPARE}件）</p>
-          <p className="mt-1 text-sm text-movah-wine/60">現在 {selected.length} 件選択中</p>
+          <p className="text-lg font-black">{t("compare.pick", { max: MAX_COMPARE })}</p>
+          <p className="mt-1 text-sm text-movah-wine/60">{t("compare.selected", { count: selected.length })}</p>
         </div>
         <Picker candidates={candidates} onAdd={toggle} />
       </div>
@@ -104,14 +97,14 @@ export default function CompareTable() {
             onChange={(e) => setOnlyDiff(e.target.checked)}
             className="size-4 accent-movah-burgundy"
           />
-          違いのある項目だけ表示
+          {t("compare.onlyDiff")}
         </label>
         <div className="flex items-center gap-4 text-sm">
           <span className="flex items-center gap-1">
-            <Trophy className="size-4 text-amber-500" /> = 最も有利な値
+            <Trophy className="size-4 text-amber-500" /> {t("compare.best")}
           </span>
           <button onClick={clear} className="underline">
-            すべて外す
+            {t("compare.clearAll")}
           </button>
         </div>
       </div>
@@ -129,21 +122,21 @@ export default function CompareTable() {
                       <button
                         onClick={() => remove(p.id)}
                         className="absolute -top-1 -right-1 z-10 rounded-full bg-white p-1 shadow hover:bg-movah-rose"
-                        aria-label="外す"
+                        aria-label={t("common.remove")}
                       >
                         <X className="size-4" />
                       </button>
                       <HouseVisual category={p.category} color={m.color} className="aspect-[16/10] rounded-xl" />
                     </div>
-                    <p className="mt-3 text-xs font-bold text-movah-wine/60">{m.name}</p>
+                    <p className="mt-3 text-xs font-bold text-movah-wine/60">{td(m.name)}</p>
                     <Link href={`/products/${p.id}`} className="font-black hover:underline">
-                      {p.name}
+                      {td(p.name)}
                     </Link>
                     {p.sponsored && (
                       <span className="ml-2 rounded-full bg-movah-burgundy px-1.5 text-[10px] font-bold text-white">PR</span>
                     )}
                     <Link href={`/contact?product=${p.id}`} className="btn-accent mt-3 w-full py-1.5! text-xs!">
-                      見積もり依頼
+                      {t("compare.requestQuote")}
                     </Link>
                   </th>
                 );
@@ -153,8 +146,8 @@ export default function CompareTable() {
           <tbody>
             {groups.map((g) => {
               const rows = g.rows.filter((r) => {
-                const vals = selected.map((p) => r.value(p, getManufacturer(p.manufacturerId)!));
-                if (vals.every((v) => v === NA)) return false;
+                const vals = selected.map((p) => r.value(p, getManufacturer(p.manufacturerId)!, i18n));
+                if (vals.every((v) => v === na)) return false;
                 if (onlyDiff && new Set(vals).size <= 1) return false;
                 return true;
               });
@@ -163,7 +156,7 @@ export default function CompareTable() {
                 <Fragment key={g.title}>
                   <tr>
                     <th colSpan={cols + 1} className="bg-movah-burgundy px-4 py-2 text-left text-white">
-                      {g.title}
+                      {t(g.title)}
                     </th>
                   </tr>
                   {rows.map((r) => {
@@ -178,14 +171,14 @@ export default function CompareTable() {
                     }
                     return (
                       <tr key={r.label} className="border-t">
-                        <th className="sticky left-0 z-10 bg-movah-rose p-4 text-left font-bold">{r.label}</th>
+                        <th className="sticky left-0 z-10 bg-movah-rose p-4 text-left font-bold">{t(r.label)}</th>
                         {selected.map((p, i) => {
-                          const v = r.value(p, getManufacturer(p.manufacturerId)!);
+                          const v = r.value(p, getManufacturer(p.manufacturerId)!, i18n);
                           const isBest = bestIdx.includes(i);
                           return (
                             <td
                               key={p.id}
-                              className={`border-l p-4 align-top ${v === NA ? "text-movah-wine/35" : ""} ${
+                              className={`border-l p-4 align-top ${v === na ? "text-movah-wine/35" : ""} ${
                                 isBest ? "bg-amber-50 font-bold" : ""
                               }`}
                             >
@@ -203,7 +196,7 @@ export default function CompareTable() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-movah-wine/50">「未登録」はメーカーから情報が提供されていない項目です。すべて未登録の項目は非表示にしています。</p>
+      <p className="mt-3 text-xs text-movah-wine/50">{t("compare.note", { na })}</p>
 
       {selected.length < MAX_COMPARE && <Picker candidates={candidates} onAdd={toggle} />}
     </div>
@@ -211,10 +204,11 @@ export default function CompareTable() {
 }
 
 function Picker({ candidates, onAdd }: { candidates: Product[]; onAdd: (id: string) => void }) {
+  const { t, td, price } = useI18n();
   if (candidates.length === 0) return null;
   return (
     <section className="mt-10">
-      <h2 className="text-xl font-black">比較に追加する</h2>
+      <h2 className="text-xl font-black">{t("compare.add")}</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {candidates.map((p) => (
           <button
@@ -223,9 +217,9 @@ function Picker({ candidates, onAdd }: { candidates: Product[]; onAdd: (id: stri
             className="card flex items-center justify-between gap-3 p-4 text-left transition hover:border-movah-burgundy"
           >
             <span>
-              <span className="block text-xs text-movah-wine/60">{getManufacturer(p.manufacturerId)?.name}</span>
-              <span className="font-bold">{p.name}</span>
-              <span className="block text-sm">{formatYen(p.priceJpy)}</span>
+              <span className="block text-xs text-movah-wine/60">{td(getManufacturer(p.manufacturerId)?.name ?? "")}</span>
+              <span className="font-bold">{td(p.name)}</span>
+              <span className="block text-sm">{price(p.priceJpy)}</span>
             </span>
             <Plus className="size-5 shrink-0" />
           </button>

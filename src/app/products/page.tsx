@@ -15,7 +15,7 @@ export default async function ProductsPage({
     <>
       <section className="bg-movah-burgundy py-12 text-white">
         <div className="container-movah">
-          <p className="eyebrow !text-movah-red">CATALOGUE</p>
+          <p className="eyebrow">CATALOGUE</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">モバイルハウスを探す</h1>
           <p className="mt-2 text-white/70">条件で絞り込み、気になるモデルを比較リストに追加しましょう。</p>
         </div>

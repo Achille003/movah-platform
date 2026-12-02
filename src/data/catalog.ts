@@ -89,7 +89,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: true,
-    color: "#7a2e2e",
+    color: "#270000",
   },
   {
     id: "bess",
@@ -108,7 +108,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: false,
-    color: "#5b4a2f",
+    color: "#543333",
   },
   {
     id: "tiny-house-japan",
@@ -127,7 +127,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: false,
-    color: "#2f5b4a",
+    color: "#7a5c5c",
   },
   {
     id: "sankyo-frontier",
@@ -146,7 +146,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: true,
-    color: "#2f4a7a",
+    color: "#270000",
   },
   {
     id: "jutaku-eco",
@@ -164,7 +164,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: false,
-    color: "#7a6a2f",
+    color: "#543333",
   },
   {
     id: "kodama",
@@ -182,7 +182,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: false,
-    color: "#4a2f7a",
+    color: "#7a5c5c",
   },
   {
     id: "snow-peak",
@@ -200,7 +200,7 @@ export const manufacturers: Manufacturer[] = [
     leadTime: null,
     references: null,
     sponsored: false,
-    color: "#2f2f2f",
+    color: "#000000",
   },
 ];
 

@@ -6,6 +6,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CompareProvider } from "@/components/CompareProvider";
 import CompareBar from "@/components/CompareBar";
+import RegisterSW from "@/components/RegisterSW";
+import OfflineBanner from "@/components/OfflineBanner";
+import { InstallBanner } from "@/components/InstallPrompt";
 
 const okomito = localFont({
   src: "../fonts/Okomito-Medium.otf",
@@ -27,6 +30,9 @@ export const metadata: Metadata = {
   },
   description:
     "トレーラーハウス・モバイルハウスのメーカーと製品を探して、比べて、選べる比較プラットフォーム。",
+  applicationName: "MOVAH",
+  appleWebApp: { capable: true, title: "MOVAH", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -38,10 +44,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ja" className={`${okomito.variable} ${notoSansJP.variable}`}>
       <body className="flex min-h-screen flex-col">
         <CompareProvider>
+          <OfflineBanner />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
           <CompareBar />
+          <InstallBanner />
+          <RegisterSW />
         </CompareProvider>
       </body>
     </html>

@@ -142,7 +142,7 @@ export default function CompareTable() {
                     {p.sponsored && (
                       <span className="ml-2 rounded-full bg-movah-burgundy px-1.5 text-[10px] font-bold text-white">PR</span>
                     )}
-                    <Link href={`/contact?product=${p.id}`} className="btn-accent mt-3 w-full !py-1.5 !text-xs">
+                    <Link href={`/contact?product=${p.id}`} className="btn-accent mt-3 w-full py-1.5! text-xs!">
                       見積もり依頼
                     </Link>
                   </th>

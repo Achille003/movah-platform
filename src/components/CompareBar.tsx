@@ -31,7 +31,7 @@ export default function CompareBar() {
         </button>
         <Link
           href="/compare"
-          className={`btn-primary !py-2 ${ids.length < 2 ? "pointer-events-none opacity-40" : ""}`}
+          className={`btn-primary py-2! ${ids.length < 2 ? "pointer-events-none opacity-40" : ""}`}
         >
           比較する
         </Link>

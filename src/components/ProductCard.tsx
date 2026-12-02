@@ -53,12 +53,12 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         </dl>
         <div className="mt-auto flex gap-2 pt-4">
-          <Link href={`/products/${product.id}`} className="btn-outline flex-1 !px-3 !py-2">
+          <Link href={`/products/${product.id}`} className="btn-outline flex-1 px-3! py-2!">
             詳細
           </Link>
           <button
             onClick={() => toggle(product.id)}
-            className={`flex-1 !px-3 !py-2 ${selected ? "btn-primary" : "btn-accent"}`}
+            className={`flex-1 px-3! py-2! ${selected ? "btn-primary" : "btn-accent"}`}
             aria-pressed={selected}
           >
             {selected ? <Check className="size-4" /> : <Plus className="size-4" />}

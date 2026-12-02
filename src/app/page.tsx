@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Search, Scale, Calculator, Handshake, Compass, ShieldCheck, Users, Target } from "lucide-react";
 import { manufacturers, products, usages, categories } from "@/data/catalog";
 import ProductCard from "@/components/ProductCard";
@@ -7,10 +8,10 @@ import AdSlot from "@/components/AdSlot";
 import { team } from "@/data/team";
 
 const services = [
-  { icon: Compass, title: "探す", text: "用途・予算・サイズから、全国のモバイルハウスをまとめて検索。" },
-  { icon: Scale, title: "比べる", text: "最大4件を並べて、仕様とメーカーの強みを一目で比較。" },
-  { icon: Calculator, title: "見積もる", text: "本体・輸送・設置・ライフラインまで、総額の目安をシミュレーション。" },
-  { icon: Handshake, title: "つながる", text: "気になるメーカーへ、まとめて資料請求・見積もり依頼。" },
+  { icon: Compass, title: "発見", text: "より幅広いモバイルライフの可能性を探ってみましょう。用途・予算・サイズからまとめて検索。" },
+  { icon: Scale, title: "比較する", text: "住宅とメーカーの違いを理解する。最大4件を並べて、仕様と強みを一目で比較。" },
+  { icon: Calculator, title: "選択する", text: "関連情報と個々のニーズに基づいて意思決定。総額の目安もシミュレーション。" },
+  { icon: Handshake, title: "接続", text: "製造業者やサービスプロバイダーとつながる。まとめて資料請求・見積もり依頼。" },
 ];
 
 export default function Home() {
@@ -22,25 +23,33 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-movah-burgundy text-white">
-        <div className="absolute -top-32 -right-32 size-96 rounded-full bg-movah-red/20 blur-3xl" />
+        <div className="pattern-diagonal absolute inset-0" aria-hidden />
+        <Image
+          src="/logo-white.png"
+          alt=""
+          width={916}
+          height={640}
+          className="pointer-events-none absolute -right-24 -bottom-16 w-[560px] max-w-none opacity-[0.07]"
+          aria-hidden
+        />
         <div className="container-movah relative grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
           <div>
-            <p className="eyebrow !text-movah-red">TRAILER HOUSE & MOBILITY HOUSE</p>
+            <p className="eyebrow">HOME IN MOTION ・ 動く家</p>
             <h1 className="mt-4 text-4xl leading-tight font-black sm:text-5xl lg:text-6xl">
               あなたの空間。
               <br />
               <span className="text-movah-red">あなたの可能性。</span>
             </h1>
             <p className="mt-5 max-w-lg text-white/80">
-              MOVAHは、トレーラーハウス・モバイルハウスのメーカーと製品を
-              「探して、比べて、選べる」日本初の専門比較プラットフォームです。
+              MOVAHは、人々に新たな暮らしの可能性を提供し、
+              モバイルホームの発見と選択のプロセスをよりシンプルで身近なものにします。
             </p>
 
             <form action="/products" className="mt-8 flex max-w-xl rounded-full bg-white p-1.5 shadow-xl">
               <Search className="my-auto ml-4 size-5 shrink-0 text-movah-wine/50" />
               <input
                 name="q"
-                placeholder="製品名・メーカー・用途で検索"
+                placeholder="モデル・メーカーを検索"
                 className="min-w-0 flex-1 bg-transparent px-3 text-movah-burgundy outline-none"
               />
               <button className="btn-primary">検索</button>
@@ -60,12 +69,12 @@ export default function Home() {
           </div>
 
           <div className="relative hidden lg:block">
-            <HouseVisual category="trailer" color="#270000" className="aspect-[4/3] rounded-3xl shadow-2xl" />
+            <HouseVisual category="trailer" color="#270000" className="aspect-[4/3] rounded-3xl" />
             <div className="absolute -bottom-6 -left-6 rounded-2xl bg-white p-5 text-movah-burgundy shadow-xl">
               <p className="text-3xl font-black">{products.length}</p>
               <p className="text-xs font-bold">掲載モデル</p>
             </div>
-            <div className="absolute -top-6 -right-4 rounded-2xl bg-movah-red p-5 text-movah-burgundy shadow-xl">
+            <div className="absolute -top-6 -right-4 rounded-2xl bg-movah-red p-5 text-white shadow-xl">
               <p className="text-3xl font-black">{manufacturers.length}</p>
               <p className="text-xs font-bold">掲載メーカー</p>
             </div>
@@ -150,7 +159,7 @@ export default function Home() {
 
       {/* COMPARE CTA */}
       <section className="container-movah">
-        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-movah-red p-8 sm:p-12 lg:grid-cols-2">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-movah-rose p-8 sm:p-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow">COMPARE</p>
             <h2 className="section-title mt-2">仕様もメーカーの強みも、並べて比べる。</h2>
@@ -225,12 +234,11 @@ export default function Home() {
       <section className="bg-movah-burgundy py-20 text-white">
         <div className="container-movah grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow !text-movah-red">OUR VISION</p>
+            <p className="eyebrow">OUR VISION</p>
             <h2 className="section-title mt-2">移動できる住まいを、もっと身近に。</h2>
             <p className="mt-5 text-white/80">
-              災害への備え、二拠点生活、グランピング、店舗やオフィス。
-              モバイルハウスの可能性は広がる一方で、情報はまだ分散しています。
-              MOVAHは情報を集約し、誰もが安心して選べる市場をつくります。
+              モバイルホームの発見と取得から、設置、管理、転売、そして将来の再利用に至るまで、
+              モバイルホームに関わるあらゆる段階をサポートする、連携したエコシステムを構築します。
             </p>
           </div>
           <ol className="space-y-4">

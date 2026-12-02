@@ -12,7 +12,7 @@ export default function ManufacturersPage() {
     <>
       <section className="bg-movah-burgundy py-12 text-white">
         <div className="container-movah">
-          <p className="eyebrow !text-movah-red">MANUFACTURERS</p>
+          <p className="eyebrow">MANUFACTURERS</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">メーカー・販売会社一覧</h1>
           <p className="mt-2 text-white/70">各社の得意分野・強み・対応エリアを確認できます。</p>
         </div>

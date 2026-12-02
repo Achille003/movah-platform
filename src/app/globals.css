@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
+/* Charte MOVAH (brand guideline) :
+   - Deep Burgundy #270000 (primaire)  - Bright Red (cercle « O », accents)
+   - Blanc #FFFFFF                      - Noir #000000 (secondaire)
+   Pas de dégradés ni d'ombres non approuvés sur le logo. */
 @theme {
   --color-movah-burgundy: #270000;
-  --color-movah-wine: #4a0e0e;
-  --color-movah-red: #fea5a4;
-  --color-movah-rose: #fff1f0;
-  --color-movah-cream: #fffaf7;
+  --color-movah-wine: #543333;
+  --color-movah-red: #ff3333;
+  --color-movah-red-dark: #e00020;
+  --color-movah-rose: #fff0f0;
+  --color-movah-cream: #f8f6f6;
+  --color-movah-gray: #d4cccc;
   --font-sans: var(--font-okomito), var(--font-noto-jp), system-ui, sans-serif;
 }
 
@@ -20,10 +26,11 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background: var(--color-movah-cream);
+    background: #ffffff;
     color: var(--color-movah-burgundy);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -35,19 +42,19 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-movah-burgundy px-6 py-3 text-sm font-bold text-white transition hover:bg-movah-wine;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-movah-burgundy px-6 py-3 text-sm font-bold text-white transition hover:bg-black;
   }
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-movah-red px-6 py-3 text-sm font-bold text-movah-burgundy transition hover:brightness-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-movah-red px-6 py-3 text-sm font-bold text-white transition hover:bg-movah-red-dark;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-movah-burgundy px-6 py-3 text-sm font-bold text-movah-burgundy transition hover:bg-movah-burgundy hover:text-white;
   }
   .card {
-    @apply rounded-2xl border bg-white shadow-sm;
+    @apply rounded-2xl border bg-white;
   }
   .input {
-    @apply w-full rounded-xl border bg-white px-4 py-2.5 text-sm outline-none transition focus:border-movah-burgundy focus:ring-2 focus:ring-movah-red/50;
+    @apply w-full rounded-xl border bg-white px-4 py-2.5 text-sm outline-none transition focus:border-movah-burgundy focus:ring-2 focus:ring-movah-red/30;
   }
   .label {
     @apply mb-1 block text-sm font-bold;
@@ -56,6 +63,15 @@
     @apply text-2xl font-black tracking-tight sm:text-3xl;
   }
   .eyebrow {
-    @apply text-xs font-bold tracking-[0.2em] text-movah-wine/70 uppercase;
+    @apply flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-movah-red uppercase before:h-0.5 before:w-8 before:bg-movah-red before:content-[''];
   }
+}
+
+/* Motif géométrique de la charte : diagonales montantes (≈45°) */
+.pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 38px,
+    rgb(255 51 51 / 0.14) 38px 46px
+  );
 }

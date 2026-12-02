@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             <p className="eyebrow">MANUFACTURER</p>
             <p className="mt-2 text-lg font-black">{maker.name}</p>
             <p className="mt-1 text-sm text-movah-wine/70">{maker.tagline}</p>
-            <Link href={`/manufacturers/${maker.id}`} className="btn-outline mt-4 w-full !py-2">
+            <Link href={`/manufacturers/${maker.id}`} className="btn-outline mt-4 w-full py-2!">
               メーカー情報を見る
             </Link>
           </div>

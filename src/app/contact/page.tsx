@@ -16,7 +16,7 @@ export default async function ContactPage({
     <>
       <section className="bg-movah-burgundy py-12 text-white">
         <div className="container-movah">
-          <p className="eyebrow !text-movah-red">CONTACT</p>
+          <p className="eyebrow">CONTACT</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">お問い合わせ・見積もり依頼</h1>
           <p className="mt-2 text-white/70">複数のメーカーへまとめて見積もり・資料請求ができます。</p>
         </div>

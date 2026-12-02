@@ -77,7 +77,7 @@ export default function ProductExplorer({ initial }: { initial: Partial<Filters>
   return (
     <div className="container-movah grid gap-8 py-10 lg:grid-cols-[280px_1fr]">
       <aside>
-        <button onClick={() => setShowFilters((v) => !v)} className="btn-outline mb-4 w-full lg:hidden">
+        <button onClick={() => setShowFilters((v) => v!)} className="btn-outline mb-4 w-full lg:hidden">
           <SlidersHorizontal className="size-4" /> 絞り込み
         </button>
         <div className={`card space-y-5 p-5 lg:sticky lg:top-24 ${showFilters ? "" : "hidden lg:block"}`}>
@@ -146,7 +146,7 @@ export default function ProductExplorer({ initial }: { initial: Partial<Filters>
           <p className="font-bold">
             <span className="text-2xl font-black">{results.length}</span> 件のモデル
           </p>
-          <select className="input !w-auto" value={f.sort} onChange={(e) => set("sort", e.target.value)}>
+          <select className="input w-auto!" value={f.sort} onChange={(e) => set("sort", e.target.value)}>
             <option value="recommended">おすすめ順</option>
             <option value="price-asc">価格の安い順</option>
             <option value="price-desc">価格の高い順</option>

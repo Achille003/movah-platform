@@ -26,7 +26,7 @@ export default function AdSlot({
           <p className="text-sm text-movah-wine/70">メーカー・販売店・関連サービスの皆さまへ</p>
         </div>
       </div>
-      <Link href="/contact?type=ad" className={`btn-primary !py-2 ${variant === "side" ? "mt-4" : ""}`}>
+      <Link href="/contact?type=ad" className={`btn-primary py-2! ${variant === "side" ? "mt-4" : ""}`}>
         掲載について
       </Link>
     </aside>

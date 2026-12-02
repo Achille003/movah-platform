@@ -23,6 +23,11 @@ export default function ContactForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!navigator.onLine) {
+      setStatus("error");
+      setError("オフラインのため送信できません。インターネットに接続してから再度お試しください。");
+      return;
+    }
     setStatus("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const res = await fetch("/api/contact", {

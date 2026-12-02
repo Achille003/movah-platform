@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { Menu, X, Scale } from "lucide-react";
 import { useCompare } from "./CompareProvider";
 import { navItems } from "@/data/nav";
+import Logo from "./Logo";
+import { InstallButton } from "./InstallPrompt";
 
 export default function Header() {
   const pathname = usePathname();
@@ -28,11 +30,8 @@ export default function Header() {
       }`}
     >
       <div className="container-movah flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="grid size-9 place-items-center rounded-xl bg-movah-burgundy text-lg font-black text-movah-red">
-            M
-          </span>
-          <span className="text-xl font-black tracking-wider">MOVAH</span>
+        <Link href="/" aria-label="MOVAH ホーム">
+          <Logo size={36} />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
@@ -41,7 +40,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               className={`relative rounded-full px-3 py-2 text-sm font-bold transition hover:bg-movah-rose ${
-                isActive(item.href) ? "bg-movah-rose" : ""
+                isActive(item.href) ? "bg-movah-rose text-movah-red-dark" : ""
               }`}
             >
               {item.label}
@@ -86,6 +85,9 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+            <li className="px-4 pt-2 pb-3">
+              <InstallButton className="w-full" />
+            </li>
           </ul>
         </nav>
       )}

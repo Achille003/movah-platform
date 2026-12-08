@@ -3,7 +3,7 @@
 // donc le changement de langue fonctionne aussi hors ligne. Le choix est mémorisé.
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { defaultLocale, isLocale, locales, type Locale } from "./locales";
-import type { Messages } from "./messages/ja";
+import type { PartialMessages } from "./messages/ja";
 import ja from "./messages/ja";
 import en from "./messages/en";
 import fr from "./messages/fr";
@@ -18,7 +18,7 @@ import ne from "./messages/ne";
 import dataEn from "./data/en";
 import dataFr from "./data/fr";
 
-const messages: Record<Locale, Messages> = { ja, en, fr, sw, si, zh, ko, vi, pt, es, ne };
+const messages: Record<Locale, PartialMessages> = { ja, en, fr, sw, si, zh, ko, vi, pt, es, ne };
 // Données du catalogue (textes des fiches) : traduites en anglais et français ;
 // les autres langues retombent sur l'anglais en attendant les vraies données fabricants.
 const dataDicts: Partial<Record<Locale, Record<string, string>>> = { en: dataEn, fr: dataFr };
@@ -49,7 +49,7 @@ export function setLocale(l: Locale) {
   listeners.forEach((fn) => fn());
 }
 
-function lookup(dict: Messages, path: string): string | undefined {
+function lookup(dict: PartialMessages, path: string): string | undefined {
   let node: unknown = dict;
   for (const part of path.split(".")) {
     if (node && typeof node === "object" && part in node) node = (node as Record<string, unknown>)[part];
@@ -64,7 +64,8 @@ function build(locale: Locale) {
   const dict = messages[locale];
   const intl = locales.find((l) => l.code === locale)!.intl;
   const t = (key: string, vars?: Vars) => {
-    let s = lookup(dict, key) ?? lookup(ja, key) ?? key;
+    // Texte manquant : anglais, puis japonais (langue source).
+    let s = lookup(dict, key) ?? lookup(en, key) ?? lookup(ja, key) ?? key;
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
     return s;
   };

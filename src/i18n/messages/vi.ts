@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const vi: Messages = {
+const vi: PartialMessages = {
   nav: {
     home: "Trang chủ",
     products: "Tìm nhà",

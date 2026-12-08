@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const ko: Messages = {
+const ko: PartialMessages = {
   nav: {
     home: "홈",
     products: "주택 찾기",

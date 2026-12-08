@@ -1,4 +1,5 @@
-// Données de démarrage MOVAH.
+// Données de démarrage MOVAH (copiées dans la base par `npm run seed`).
+// Le site lit la base (src/lib/catalog-server.ts) ; ce fichier sert de secours si la base est injoignable.
 // Sources publiques (articles BE-PAL, BCN Retail, sites constructeurs) consultées en 2026-12.
 // Les champs inconnus restent `null` : le site affiche « 未登録 » au lieu d'inventer.
 // À faire valider par chaque fabricant avant la mise en ligne publique.
@@ -36,6 +37,9 @@ export type Manufacturer = {
   references: string | null;
   sponsored: boolean;
   color: string;
+  // Champs remplis depuis la base (formulaire / admin) :
+  logoUrl?: string | null;
+  email?: string | null;
 };
 
 export type Product = {
@@ -64,7 +68,13 @@ export type Product = {
   popular: boolean;
   isNew: boolean;
   sponsored: boolean;
-  sourceUrl: string;
+  sourceUrl: string | null;
+  // Champs remplis depuis la base (formulaire / admin) :
+  images?: string[];
+  floorPlanUrl?: string | null;
+  registration?: string | null;
+  utilities?: string | null;
+  installation?: string | null;
 };
 
 export const manufacturers: Manufacturer[] = [

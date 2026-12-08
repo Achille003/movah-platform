@@ -1,7 +1,7 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
 // Kiswahili — tafsiri ya awali, inapendekezwa ikaguliwe na mzungumzaji asilia.
-const sw: Messages = {
+const sw: PartialMessages = {
   nav: {
     home: "Nyumbani",
     products: "Tafuta nyumba",

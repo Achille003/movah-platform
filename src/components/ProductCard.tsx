@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Check, Plus } from "lucide-react";
 import { useCompare } from "./CompareProvider";
 import HouseVisual from "./HouseVisual";
-import { getManufacturer, type Product } from "@/data/catalog";
+import type { Product } from "@/data/catalog";
+import { useCatalog } from "@/components/CatalogProvider";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { has, toggle } = useCompare();
   const { t, td, show, price } = useI18n();
+  const { getManufacturer } = useCatalog();
   const maker = getManufacturer(product.manufacturerId);
   const selected = has(product.id);
 
@@ -19,7 +21,12 @@ export default function ProductCard({ product }: { product: Product }) {
       }`}
     >
       <Link href={`/products/${product.id}`} className="relative block">
-        <HouseVisual category={product.category} color={maker?.color} className="aspect-[16/10]" />
+        {product.images?.length ? (
+          // eslint-disable-next-line @next/next/no-img-element -- photo du constructeur (Supabase)
+          <img src={product.images[0]} alt={product.name} className="aspect-[16/10] w-full object-cover" loading="lazy" />
+        ) : (
+          <HouseVisual category={product.category} color={maker?.color} className="aspect-[16/10]" />
+        )}
         <div className="absolute top-3 left-3 flex gap-1.5">
           {product.sponsored && (
             <span className="rounded-full bg-movah-burgundy px-2 py-0.5 text-[11px] font-bold text-white">PR</span>

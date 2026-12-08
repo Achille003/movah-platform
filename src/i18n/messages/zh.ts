@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const zh: Messages = {
+const zh: PartialMessages = {
   nav: {
     home: "首页",
     products: "查找房屋",

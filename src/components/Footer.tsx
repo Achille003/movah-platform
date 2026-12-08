@@ -44,6 +44,11 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/partners" className="font-bold text-white hover:underline">
+                {t("footer.partners")}
+              </Link>
+            </li>
+            <li>
               <Link href="/contact?type=ad" className="hover:text-white">
                 {t("footer.advertise")}
               </Link>

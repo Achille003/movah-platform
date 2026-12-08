@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const pt: Messages = {
+const pt: PartialMessages = {
   nav: {
     home: "Início",
     products: "Buscar casas",

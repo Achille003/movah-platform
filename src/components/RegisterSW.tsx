@@ -1,17 +1,17 @@
 "use client";
 import { useEffect } from "react";
-import { manufacturers, products } from "@/data/catalog";
 import { navItems } from "@/data/nav";
-
-// Pages pré-chargées pour la consultation hors ligne.
-const OFFLINE_URLS = [
-  ...navItems.map((n) => n.href),
-  ...products.map((p) => `/products/${p.id}`),
-  ...manufacturers.map((m) => `/manufacturers/${m.id}`),
-];
+import { useCatalog } from "./CatalogProvider";
 
 export default function RegisterSW() {
+  const { manufacturers, products } = useCatalog();
   useEffect(() => {
+    // Pages pré-chargées pour la consultation hors ligne (catalogue publié).
+    const OFFLINE_URLS = [
+      ...navItems.map((n) => n.href),
+      ...products.map((p) => `/products/${p.id}`),
+      ...manufacturers.map((m) => `/manufacturers/${m.id}`),
+    ];
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     const register = async () => {
       try {
@@ -24,6 +24,6 @@ export default function RegisterSW() {
     };
     if (document.readyState === "complete") register();
     else window.addEventListener("load", register, { once: true });
-  }, []);
+  }, [manufacturers, products]);
   return null;
 }

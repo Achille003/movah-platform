@@ -1,7 +1,7 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
 // Kiswahili — tafsiri ya awali, inapendekezwa ikaguliwe na mzungumzaji asilia.
-const sw: Messages = {
+const sw: PartialMessages = {
   nav: {
     home: "Nyumbani",
     products: "Tafuta nyumba",
@@ -48,6 +48,7 @@ const sw: Messages = {
     menu: "Menyu",
     categories: "Aina",
     advertise: "Tangaza nasi",
+    privacy: "Sera ya faragha",
     disclaimer: "Bei ni za makadirio. Tafadhali thibitisha taarifa za hivi karibuni kwa kila mtengenezaji.",
   },
   compareBar: { list: "Orodha ya ulinganisho", clear: "Futa", compare: "Linganisha" },

@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const zh: Messages = {
+const zh: PartialMessages = {
   nav: {
     home: "首页",
     products: "查找房屋",
@@ -46,6 +46,7 @@ const zh: Messages = {
     menu: "菜单",
     categories: "类别",
     advertise: "广告刊登",
+    privacy: "隐私政策",
     disclaimer: "所列价格为参考价格，最新信息请向各厂商确认。",
   },
   compareBar: { list: "比较列表", clear: "清空", compare: "比较" },

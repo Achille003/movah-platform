@@ -6,6 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
 enum AdFormat {
   BANNER
   POPUP
@@ -21,6 +22,39 @@ enum MobileHomeStatus {
   FOR_SALE
 }
 
+/// Cycle de vie d'une fiche : envoyée par le formulaire (PENDING), validée par MOVAH (PUBLISHED),
+/// retirée du site (HIDDEN) ou refusée (REJECTED). Seules les fiches PUBLISHED sont visibles.
+enum ListingStatus {
+  PENDING
+  PUBLISHED
+  HIDDEN
+  REJECTED
+}
+
+/// Interactions des visiteurs, base du modèle économique (paiement au clic / au contact).
+enum EventType {
+  MAKER_VIEW // ouverture de la page d'un constructeur
+  PRODUCT_VIEW // ouverture de la fiche d'un modèle
+  WEBSITE_CLICK // clic vers le site officiel du constructeur
+  PHONE_CLICK // clic sur le numéro de téléphone
+  COMPARE_ADD // ajout d'un modèle au comparateur
+  CONTACT_SENT // demande envoyée au constructeur (lead)
+}
+
+enum LeadStatus {
+  NEW // enregistrée, e-mail pas encore envoyé (clé Resend absente, ou erreur)
+  SENT // e-mail envoyé au constructeur
+  FAILED // échec de l'envoi
+  ARCHIVED
+}
+
+enum Source {
+  SEED // données de démarrage (src/data/catalog.ts)
+  FORM // formulaire public « 掲載申し込み »
+  ADMIN // saisi dans le tableau de bord
+}
+
+/// Ancienne table des catégories (conservée ; la catégorie est maintenant le champ texte Product.category).
 model Category {
   id        String    @id @default(cuid())
   name      String
@@ -30,55 +64,113 @@ model Category {
 }
 
 model Manufacturer {
-  id            String         @id @default(cuid())
-  name          String
-  logoUrl       String?
-  description   String?
-  address       String?
-  phone         String?
-  email         String?
-  websiteUrl    String?
-  specialties   String?
-  strengths     String?
-  serviceAreas  String?
-  warranty      String?
-  afterSales    String?
-  leadTime      String?
-  sponsored     Boolean        @default(false)
+  id           String        @id @default(cuid())
+  slug         String        @unique // utilisé dans les URLs : /manufacturers/<slug>
+  status       ListingStatus @default(PENDING)
+  source       Source        @default(ADMIN)
+  name         String
+  tagline      String        @default("")
+  description  String        @default("")
+  logoUrl      String?
+  address      String?
+  phone        String?
+  email        String? // e-mail public
+  websiteUrl   String?
+  specialties  String[]
+  strengths    String[]
+  serviceAreas String?
+  warranty     String?
+  afterSales   String?
+  leadTime     String?
+  references   String?
+  sponsored    Boolean       @default(false)
+  color        String        @default("#270000")
+
+  // Contact privé (jamais affiché) : reçoit les demandes des visiteurs.
+  contactName  String?
+  contactEmail String?
+  contactPhone String?
+
+  // Modèle économique : tarifs appliqués à ce constructeur (en yens).
+  cpcYen       Int     @default(0) // prix par clic facturable
+  leadPriceYen Int     @default(0) // prix par demande de contact
+  adminNotes   String?
+
   products      Product[]
   mobileHomes   MobileHome[]
   quoteRequests QuoteRequest[]
+  events        Event[]
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 }
 
 model Product {
-  id             String         @id @default(cuid())
-  name           String
+  id             String        @id @default(cuid())
+  slug           String        @unique // /products/<slug>
+  status         ListingStatus @default(PENDING)
   manufacturerId String
-  manufacturer   Manufacturer   @relation(fields: [manufacturerId], references: [id])
-  categoryId     String?
-  category       Category?      @relation(fields: [categoryId], references: [id])
+  manufacturer   Manufacturer  @relation(fields: [manufacturerId], references: [id], onDelete: Cascade)
+  name           String
+  category       String        @default("trailer") // trailer | tiny | unit | cabin
+  categoryId     String? // ancien lien, conservé
+  categoryRef    Category?     @relation(fields: [categoryId], references: [id])
+  specs          Json?
+  usages         String[]
   priceYen       Int?
-  lengthMm       Int?
-  widthMm        Int?
-  heightMm       Int?
-  surfaceM2      Float?
+  priceNote      String        @default("")
+  lengthCm       Int?
+  widthCm        Int?
+  heightCm       Int?
+  areaM2         Float?
   weightKg       Int?
-  chassisType    String?
+  chassis        String?
   materials      String?
   insulation     String?
-  floorPlanUrl   String?
+  layout         String?
+  capacity       String?
   customization  String?
   warranty       String?
   delivery       String?
-  specs          Json?
-  mediaUrls      String[]
-  sponsored      Boolean        @default(false)
-  mobileHomes    MobileHome[]
-  quoteRequests  QuoteRequest[]
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  license        String? // permis / remorquage
+  registration   String? // immatriculation, 車検
+  utilities      String? // raccordements eau / électricité / évacuation
+  installation   String? // mode d'installation et coût
+  features       String[]
+  images         String[]
+  floorPlanUrl   String?
+  sourceUrl      String?
+  popular        Boolean       @default(false)
+  isNew          Boolean       @default(false)
+  sponsored      Boolean       @default(false)
+  sortOrder      Int           @default(0)
+
+  mobileHomes   MobileHome[]
+  quoteRequests QuoteRequest[]
+  events        Event[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([manufacturerId])
+}
+
+/// Un événement = une interaction d'un visiteur anonyme (identifiant aléatoire stocké dans son navigateur).
+/// Pas d'adresse IP ni de donnée personnelle.
+model Event {
+  id             String        @id @default(cuid())
+  type           EventType
+  manufacturerId String?
+  manufacturer   Manufacturer? @relation(fields: [manufacturerId], references: [id], onDelete: SetNull)
+  productId      String?
+  product        Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  visitorId      String
+  path           String?
+  locale         String?
+  referrer       String?
+  createdAt      DateTime      @default(now())
+
+  @@index([manufacturerId, createdAt])
+  @@index([createdAt])
+  @@index([visitorId, type, createdAt])
 }
 
 model Advertiser {
@@ -107,21 +199,32 @@ model Advertisement {
   createdAt    DateTime   @default(now())
 }
 
+/// Demande d'un visiteur. Une ligne par constructeur contacté (chaque constructeur reçoit son e-mail).
 model QuoteRequest {
   id             String        @id @default(cuid())
+  groupId        String? // même valeur pour les lignes d'un même envoi
+  type           String        @default("quote") // quote | ad
+  status         LeadStatus    @default(NEW)
   fullName       String
   email          String
   phone          String?
   prefecture     String?
+  company        String?
   productId      String?
-  product        Product?      @relation(fields: [productId], references: [id])
+  product        Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
   manufacturerId String?
-  manufacturer   Manufacturer? @relation(fields: [manufacturerId], references: [id])
+  manufacturer   Manufacturer? @relation(fields: [manufacturerId], references: [id], onDelete: SetNull)
   budgetYen      Int?
   usage          String?
   message        String?
+  locale         String?
+  visitorId      String?
   consent        Boolean       @default(false)
+  emailError     String?
+  sentAt         DateTime?
   createdAt      DateTime      @default(now())
+
+  @@index([manufacturerId, createdAt])
 }
 
 // Étape 2 du projet : chaque maison mobile reçoit un identifiant MOVAH (MH-000001)

@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useSyncExternalStore } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
+import { track } from "@/lib/track";
 
 export const MAX_COMPARE = 4;
 const KEY = "movah-compare";
@@ -51,7 +52,10 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     has: (id) => ids.includes(id),
     toggle: (id) => {
       if (ids.includes(id)) write(ids.filter((x) => x !== id));
-      else if (ids.length < MAX_COMPARE) write([...ids, id]);
+      else if (ids.length < MAX_COMPARE) {
+        write([...ids, id]);
+        track("COMPARE_ADD", { product: id });
+      }
       else alert(t("common.maxCompare", { max: MAX_COMPARE }));
     },
     remove: (id) => write(ids.filter((x) => x !== id)),

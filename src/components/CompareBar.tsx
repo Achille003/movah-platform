@@ -3,13 +3,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { useCompare, MAX_COMPARE } from "./CompareProvider";
-import { getProduct } from "@/data/catalog";
+import { useCatalog } from "@/components/CatalogProvider";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export default function CompareBar() {
   const { ids, remove, clear } = useCompare();
   const pathname = usePathname();
   const { t, td } = useI18n();
+  const { getProduct } = useCatalog();
   if (ids.length === 0 || pathname === "/compare") return null;
 
   return (

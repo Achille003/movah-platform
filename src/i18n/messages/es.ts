@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const es: Messages = {
+const es: PartialMessages = {
   nav: {
     home: "Inicio",
     products: "Buscar casas",
@@ -46,6 +46,7 @@ const es: Messages = {
     menu: "Menú",
     categories: "Categorías",
     advertise: "Anúnciate",
+    privacy: "Política de privacidad",
     disclaimer: "Los precios son orientativos. Confirma la información más reciente con cada fabricante.",
   },
   compareBar: { list: "Lista de comparación", clear: "Vaciar", compare: "Comparar" },

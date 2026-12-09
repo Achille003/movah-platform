@@ -1,6 +1,6 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
-const vi: Messages = {
+const vi: PartialMessages = {
   nav: {
     home: "Trang chủ",
     products: "Tìm nhà",
@@ -46,6 +46,7 @@ const vi: Messages = {
     menu: "Menu",
     categories: "Danh mục",
     advertise: "Quảng cáo với chúng tôi",
+    privacy: "Chính sách bảo mật",
     disclaimer: "Giá chỉ mang tính tham khảo. Vui lòng xác nhận thông tin mới nhất với từng nhà sản xuất.",
   },
   compareBar: { list: "Danh sách so sánh", clear: "Xóa", compare: "So sánh" },

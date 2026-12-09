@@ -2,7 +2,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Search, Scale, Calculator, Handshake, Compass, ShieldCheck, Users, Target } from "lucide-react";
-import { manufacturers, products, usages, categories, getProduct } from "@/data/catalog";
+import { usages, categories } from "@/data/catalog";
+import { useCatalog } from "@/components/CatalogProvider";
 import ProductCard from "@/components/ProductCard";
 import HouseVisual from "@/components/HouseVisual";
 import AdSlot from "@/components/AdSlot";
@@ -11,16 +12,18 @@ import { useI18n } from "@/i18n/I18nProvider";
 
 const services = [Compass, Scale, Calculator, Handshake];
 const steps = [Target, ShieldCheck, Users];
-const sampleA = getProduct("imago-etel")!;
-const sampleB = getProduct("flicker-wide")!;
 
 export default function HomeContent() {
   const { t, td, show, price } = useI18n();
+  const { manufacturers, products, getProduct } = useCatalog();
+  // Exemple de comparaison : deux modèles réels (ou les deux premiers publiés).
+  const sampleA = getProduct("imago-etel") ?? products[0];
+  const sampleB = getProduct("flicker-wide") ?? products.find((p) => p !== sampleA);
   const popular = products.filter((p) => p.popular).slice(0, 3);
   const latest = products.filter((p) => p.isNew).slice(0, 3);
   const featured = [...manufacturers].sort((a, b) => Number(b.sponsored) - Number(a.sponsored)).slice(0, 4);
 
-  const sampleRows = [
+  const sampleRows = !sampleA || !sampleB ? [] : [
     [t("product.price"), price(sampleA.priceJpy), price(sampleB.priceJpy)],
     [t("common.area"), show(sampleA.areaM2, " m²"), show(sampleB.areaM2, " m²")],
     [t("product.weight"), show(sampleA.weightKg, " kg"), show(sampleB.weightKg, " kg")],
@@ -181,8 +184,8 @@ export default function HomeContent() {
           <div className="card overflow-hidden text-sm">
             <div className="grid grid-cols-3 bg-movah-burgundy font-bold text-white">
               <div className="p-3">{t("home.tableItem")}</div>
-              <div className="truncate p-3">{td(sampleA.name)}</div>
-              <div className="truncate p-3">{td(sampleB.name)}</div>
+              <div className="truncate p-3">{sampleA && td(sampleA.name)}</div>
+              <div className="truncate p-3">{sampleB && td(sampleB.name)}</div>
             </div>
             {sampleRows.map((r) => (
               <div key={r[0]} className="grid grid-cols-3 border-t">

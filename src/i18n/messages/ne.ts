@@ -1,7 +1,7 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
 // नेपाली — प्रारम्भिक अनुवाद; मातृभाषीबाट समीक्षा गराउन सिफारिस गरिन्छ।
-const ne: Messages = {
+const ne: PartialMessages = {
   nav: {
     home: "गृहपृष्ठ",
     products: "घर खोज्नुहोस्",
@@ -47,6 +47,7 @@ const ne: Messages = {
     menu: "मेनु",
     categories: "प्रकारहरू",
     advertise: "हामीसँग विज्ञापन गर्नुहोस्",
+    privacy: "गोपनीयता नीति",
     disclaimer: "मूल्यहरू अनुमानित हुन्। नवीनतम जानकारी प्रत्येक निर्मातासँग पुष्टि गर्नुहोस्।",
   },
   compareBar: { list: "तुलना सूची", clear: "खाली गर्नुहोस्", compare: "तुलना गर्नुहोस्" },

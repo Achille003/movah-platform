@@ -1,7 +1,7 @@
-import type { Messages } from "./ja";
+import type { PartialMessages } from "./ja";
 
 // සිංහල — මූලික පරිවර්තනයකි. ස්වදේශීය කථිකයෙකු විසින් සමාලෝචනය කිරීම නිර්දේශ කෙරේ.
-const si: Messages = {
+const si: PartialMessages = {
   nav: {
     home: "මුල් පිටුව",
     products: "නිවාස සොයන්න",
@@ -48,6 +48,7 @@ const si: Messages = {
     menu: "මෙනුව",
     categories: "වර්ග",
     advertise: "අප සමඟ දැන්වීම් පළ කරන්න",
+    privacy: "රහස්‍යතා ප්‍රතිපත්තිය",
     disclaimer: "මිල ගණන් ඇස්තමේන්තු පමණි. නවතම තොරතුරු සඳහා එක් එක් නිෂ්පාදකයා අමතන්න.",
   },
   compareBar: { list: "සැසඳුම් ලැයිස්තුව", clear: "හිස් කරන්න", compare: "සසඳන්න" },

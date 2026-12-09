@@ -1,12 +1,8 @@
 // Petits éléments d'interface partagés par les pages de l'admin (composants serveur).
 import { CheckCircle2, TriangleAlert } from "lucide-react";
+import { getT } from "./i18n";
 
-export const STATUS_LABEL: Record<string, string> = {
-  PENDING: "En attente",
-  PUBLISHED: "Publié",
-  HIDDEN: "Masqué",
-  REJECTED: "Refusé",
-};
+export const STATUSES = ["PENDING", "PUBLISHED", "HIDDEN", "REJECTED"] as const;
 const STATUS_STYLE: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-900",
   PUBLISHED: "bg-green-100 text-green-900",
@@ -14,8 +10,9 @@ const STATUS_STYLE: Record<string, string> = {
   REJECTED: "bg-red-100 text-red-800",
 };
 
-export function StatusBadge({ status }: { status: string }) {
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap ${STATUS_STYLE[status] ?? ""}`}>{STATUS_LABEL[status] ?? status}</span>;
+export async function StatusBadge({ status }: { status: string }) {
+  const { t } = await getT();
+  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap ${STATUS_STYLE[status] ?? ""}`}>{t.status[status] ?? status}</span>;
 }
 
 /** Message affiché après une action (paramètres ?ok=… ou ?error=… de l'URL). */

@@ -3,15 +3,17 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import type { ListingStatus } from "@/generated/prisma/client";
-import { Flash, PageTitle, STATUS_LABEL, StatusBadge } from "../../ui";
+import { Flash, PageTitle, STATUSES, StatusBadge } from "../../ui";
+import { getT } from "../../i18n";
 
-export const metadata: Metadata = { title: "Constructeurs" };
-
-const SOURCE: Record<string, string> = { SEED: "Démarrage", FORM: "Formulaire", ADMIN: "Admin" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getT()).t.nav.makers };
+}
 
 export default async function MakersPage({ searchParams }: { searchParams: Promise<{ status?: string; ok?: string; error?: string }> }) {
   const sp = await searchParams;
-  const status = (Object.keys(STATUS_LABEL).includes(sp.status ?? "") ? sp.status : undefined) as ListingStatus | undefined;
+  const { t, intl } = await getT();
+  const status = ((STATUSES as readonly string[]).includes(sp.status ?? "") ? sp.status : undefined) as ListingStatus | undefined;
   const [makers, counts] = await Promise.all([
     prisma.manufacturer.findMany({
       where: status ? { status } : undefined,
@@ -21,13 +23,13 @@ export default async function MakersPage({ searchParams }: { searchParams: Promi
     prisma.manufacturer.groupBy({ by: ["status"], _count: { _all: true } }),
   ]);
   const count = (s: string) => counts.find((c) => c.status === s)?._count._all ?? 0;
-  const tabs = [["", "Tous", counts.reduce((a, c) => a + c._count._all, 0)], ...Object.entries(STATUS_LABEL).map(([k, v]) => [k, v, count(k)])] as const;
+  const tabs = [["", t.makers.all, counts.reduce((a, c) => a + c._count._all, 0)], ...STATUSES.map((k) => [k, t.status[k], count(k)])] as const;
 
   return (
     <>
-      <PageTitle title="Constructeurs">
+      <PageTitle title={t.nav.makers}>
         <Link href="/admin/makers/new" className="btn-primary py-2!">
-          <Plus className="size-4" /> Ajouter un constructeur
+          <Plus className="size-4" /> {t.makers.add}
         </Link>
       </PageTitle>
       <Flash sp={sp} />
@@ -46,19 +48,18 @@ export default async function MakersPage({ searchParams }: { searchParams: Promi
         <table className="w-full min-w-[720px] text-sm">
           <thead className="bg-movah-rose text-left text-xs">
             <tr>
-              <th className="p-3">Nom</th>
-              <th className="p-3">Statut</th>
-              <th className="p-3">Modèles (publiés / en attente)</th>
-              <th className="p-3">Contact</th>
-              <th className="p-3">Origine</th>
-              <th className="p-3">Reçu le</th>
+              {t.makers.cols.map((c) => (
+                <th key={c} className="p-3">
+                  {c}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {makers.length === 0 && (
               <tr>
                 <td colSpan={6} className="p-6 text-center text-movah-wine/60">
-                  Aucun constructeur.
+                  {t.makers.empty}
                 </td>
               </tr>
             )}
@@ -76,9 +77,9 @@ export default async function MakersPage({ searchParams }: { searchParams: Promi
                 <td className="p-3">
                   {m.products.filter((p) => p.status === "PUBLISHED").length} / {m.products.filter((p) => p.status === "PENDING").length}
                 </td>
-                <td className="p-3 text-xs">{m.contactEmail ?? <span className="text-red-700">aucun e-mail de réception</span>}</td>
-                <td className="p-3 text-xs">{SOURCE[m.source]}</td>
-                <td className="p-3 text-xs whitespace-nowrap">{m.createdAt.toLocaleDateString("fr-FR", { timeZone: "Asia/Tokyo" })}</td>
+                <td className="p-3 text-xs">{m.contactEmail ?? <span className="text-red-700">{t.makers.noContact}</span>}</td>
+                <td className="p-3 text-xs">{t.makers.source[m.source]}</td>
+                <td className="p-3 text-xs whitespace-nowrap">{m.createdAt.toLocaleDateString(intl, { timeZone: "Asia/Tokyo" })}</td>
               </tr>
             ))}
           </tbody>

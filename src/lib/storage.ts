@@ -32,10 +32,11 @@ function ensureBucket() {
 export const filesOf = (form: FormData, name: string) =>
   form.getAll(name).filter((f): f is File => f instanceof File && f.size > 0);
 
-export function checkFile(file: File, allowPdf = false): string | null {
+/** "type" : format refusé ; "size" : plus de 5 Mo ; null : fichier accepté. */
+export function checkFile(file: File, allowPdf = false): "type" | "size" | null {
   const ext = TYPES[file.type];
-  if (!ext || (ext === "pdf" && !allowPdf)) return `${file.name} : format non accepté (JPEG, PNG, WebP${allowPdf ? ", PDF" : ""}).`;
-  if (file.size > MAX_FILE_BYTES) return `${file.name} : fichier trop lourd (5 Mo maximum).`;
+  if (!ext || (ext === "pdf" && !allowPdf)) return "type";
+  if (file.size > MAX_FILE_BYTES) return "size";
   return null;
 }
 

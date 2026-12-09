@@ -53,6 +53,11 @@ export default function Footer() {
                 {t("footer.advertise")}
               </Link>
             </li>
+            <li>
+              <Link href="/privacy" className="hover:text-white">
+                {t("footer.privacy")}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

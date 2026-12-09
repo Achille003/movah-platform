@@ -53,6 +53,7 @@ const ja = {
     menu: "メニュー",
     categories: "カテゴリー",
     advertise: "広告掲載について",
+    privacy: "プライバシーポリシー",
     partners: "掲載をご希望のメーカー様",
     disclaimer: "掲載価格は参考価格です。最新情報は各メーカーにご確認ください。",
   },

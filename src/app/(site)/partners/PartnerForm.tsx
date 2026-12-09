@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { CheckCircle2, Loader2, Plus, Trash2 } from "lucide-react";
 import { categories, usages } from "@/data/catalog";
@@ -215,6 +216,9 @@ export default function PartnerForm() {
           <input name="consentLeads" type="checkbox" required className="mt-1 accent-movah-burgundy" />
           {t("partners.consentLeads")}
         </label>
+        <Link href="/privacy" target="_blank" className="inline-block text-sm font-bold underline">
+          {t("footer.privacy")}
+        </Link>
       </section>
 
       {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

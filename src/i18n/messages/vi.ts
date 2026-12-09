@@ -46,6 +46,7 @@ const vi: PartialMessages = {
     menu: "Menu",
     categories: "Danh mục",
     advertise: "Quảng cáo với chúng tôi",
+    privacy: "Chính sách bảo mật",
     disclaimer: "Giá chỉ mang tính tham khảo. Vui lòng xác nhận thông tin mới nhất với từng nhà sản xuất.",
   },
   compareBar: { list: "Danh sách so sánh", clear: "Xóa", compare: "So sánh" },

@@ -120,5 +120,5 @@ export async function siteTotals(from: Date, to: Date) {
 }
 
 export const fmtYen = (v: number) => `${v.toLocaleString("ja-JP")} ¥`;
-export const fmtDate = (d: Date) =>
-  d.toLocaleString("fr-FR", { timeZone: "Asia/Tokyo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+export const fmtDate = (d: Date, intl = "ja-JP") =>
+  d.toLocaleString(intl, { timeZone: "Asia/Tokyo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });

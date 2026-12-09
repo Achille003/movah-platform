@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { usages } from "@/data/catalog";
@@ -170,7 +171,12 @@ export default function ContactForm({
 
       <label className="flex items-start gap-2 text-sm">
         <input name="consent" type="checkbox" required className="mt-1 accent-movah-burgundy" />
-        {t("contact.consent")} *
+        <span>
+          {t("contact.consent")} *{" "}
+          <Link href="/privacy" target="_blank" className="font-bold underline">
+            {t("footer.privacy")}
+          </Link>
+        </span>
       </label>
 
       {status === "error" && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}

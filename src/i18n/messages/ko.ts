@@ -46,6 +46,7 @@ const ko: PartialMessages = {
     menu: "메뉴",
     categories: "카테고리",
     advertise: "광고 게재 안내",
+    privacy: "개인정보 처리방침",
     disclaimer: "게재 가격은 참고 가격입니다. 최신 정보는 각 제조사에 확인해 주세요.",
   },
   compareBar: { list: "비교 목록", clear: "비우기", compare: "비교하기" },

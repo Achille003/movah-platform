@@ -46,6 +46,7 @@ const pt: PartialMessages = {
     menu: "Menu",
     categories: "Categorias",
     advertise: "Anuncie conosco",
+    privacy: "Política de privacidade",
     disclaimer: "Os preços são indicativos. Confirme as informações mais recentes com cada fabricante.",
   },
   compareBar: { list: "Lista de comparação", clear: "Limpar", compare: "Comparar" },

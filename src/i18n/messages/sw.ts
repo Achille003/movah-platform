@@ -48,6 +48,7 @@ const sw: PartialMessages = {
     menu: "Menyu",
     categories: "Aina",
     advertise: "Tangaza nasi",
+    privacy: "Sera ya faragha",
     disclaimer: "Bei ni za makadirio. Tafadhali thibitisha taarifa za hivi karibuni kwa kila mtengenezaji.",
   },
   compareBar: { list: "Orodha ya ulinganisho", clear: "Futa", compare: "Linganisha" },

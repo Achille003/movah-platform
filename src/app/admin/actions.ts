@@ -2,6 +2,7 @@
 // Actions du tableau de bord. CHAQUE action commence par requireAdmin() :
 // la protection de la page ne suffit pas, une action peut être appelée directement.
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { revalidatePath, updateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { changePassword, login, logout, requireAdmin } from "@/lib/auth";
@@ -11,6 +12,7 @@ import { slugify, uniqueSlug } from "@/lib/slug";
 import { mailEnabled, sendMail } from "@/lib/mail";
 import { categories, usages } from "@/data/catalog";
 import type { ListingStatus } from "@/generated/prisma/client";
+import { ADMIN_LANG_COOKIE, getT, isAdminLocale, type AdminDict } from "./i18n";
 
 const STATUSES: ListingStatus[] = ["PENDING", "PUBLISHED", "HIDDEN", "REJECTED"];
 
@@ -45,11 +47,25 @@ const url = (s: string) => (s && !/^https?:\/\//.test(s) ? `https://${s}` : s) |
 const back = (path: string, msg: string, kind: "ok" | "error" = "ok") =>
   redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
 
+/** Message d'erreur traduit pour un fichier refusé (ou null s'il est accepté). */
+const fileError = (t: AdminDict, f: File, pdf = false) => {
+  const code = checkFile(f, pdf);
+  return code === "type" ? t.msg.fileType(f.name, pdf) : code === "size" ? t.msg.fileSize(f.name) : null;
+};
+
+// ---------- Langue ----------
+
+/** Choix de la langue du tableau de bord (japonais par défaut). Gardé un an. */
+export async function setAdminLang(lang: string) {
+  if (!isAdminLocale(lang)) return;
+  (await cookies()).set(ADMIN_LANG_COOKIE, lang, { path: "/admin", maxAge: 365 * 24 * 3600, sameSite: "lax" });
+}
+
 // ---------- Connexion ----------
 
 export async function loginAction(_prev: string | null, form: FormData) {
   const error = await login(text(form, "email", 200), text(form, "password", 200));
-  if (error) return error;
+  if (error) return (await getT()).t.msg.invalidLogin;
   redirect("/admin");
 }
 
@@ -60,10 +76,11 @@ export async function logoutAction() {
 
 export async function changePasswordAction(form: FormData) {
   const session = await requireAdmin();
-  if (text(form, "next") !== text(form, "confirm")) back("/admin/account", "Les deux nouveaux mots de passe ne correspondent pas.", "error");
+  const { t } = await getT();
+  if (text(form, "next") !== text(form, "confirm")) back("/admin/account", t.msg.pwMismatch, "error");
   const error = await changePassword(session, text(form, "current"), text(form, "next"));
-  if (error) back("/admin/account", error, "error");
-  back("/admin/account", "Mot de passe modifié.");
+  if (error) back("/admin/account", error.code === "supabase" ? t.msg.supabase(error.message) : error.code === "short" ? t.msg.pwShort : t.msg.pwWrong, "error");
+  back("/admin/account", t.msg.pwChanged);
 }
 
 // ---------- Constructeurs ----------
@@ -79,22 +96,24 @@ export async function setMakerStatus(form: FormData) {
     await prisma.product.updateMany({ where: { manufacturerId: id, status: "PENDING" }, data: { status: "PUBLISHED" } });
   }
   refreshCatalog();
-  back(`/admin/makers/${id}`, status === "PUBLISHED" ? "Publié : visible sur le site." : "Statut mis à jour.");
+  const { t } = await getT();
+  back(`/admin/makers/${id}`, status === "PUBLISHED" ? t.msg.published : t.msg.statusUpdated);
 }
 
 export async function saveMaker(form: FormData) {
   await requireAdmin();
+  const { t } = await getT();
   const id = text(form, "id", 50);
   const name = text(form, "name", 120);
   const path = id ? `/admin/makers/${id}` : "/admin/makers/new";
-  if (!name) back(path, "Le nom est obligatoire.", "error");
+  if (!name) back(path, t.msg.nameRequired, "error");
 
   let slug = slugify(text(form, "slug", 60));
   const taken = async (s: string) => !!(await prisma.manufacturer.findFirst({ where: { slug: s, NOT: id ? { id } : undefined } }));
   if (!slug || (await taken(slug))) slug = await uniqueSlug(slug || name, "maker", taken);
 
   const logo = filesOf(form, "logo")[0];
-  if (logo && checkFile(logo)) back(path, checkFile(logo)!, "error");
+  if (logo && fileError(t, logo)) back(path, fileError(t, logo)!, "error");
   const logoUrl = logo ? await uploadFile(logo, `makers/${slug}`) : bool(form, "removeLogo") ? null : undefined;
 
   const data = {
@@ -127,14 +146,14 @@ export async function saveMaker(form: FormData) {
     ? await prisma.manufacturer.update({ where: { id }, data })
     : await prisma.manufacturer.create({ data: { ...data, status: "PENDING", source: "ADMIN" } });
   refreshCatalog();
-  back(`/admin/makers/${saved.id}`, "Enregistré.");
+  back(`/admin/makers/${saved.id}`, t.msg.saved);
 }
 
 export async function deleteMaker(form: FormData) {
   await requireAdmin();
   await prisma.manufacturer.delete({ where: { id: text(form, "id", 50) } });
   refreshCatalog();
-  back("/admin/makers", "Constructeur supprimé (et ses modèles).");
+  back("/admin/makers", (await getT()).t.msg.makerDeleted);
 }
 
 // ---------- Modèles ----------
@@ -146,18 +165,19 @@ export async function setProductStatus(form: FormData) {
   if (!STATUSES.includes(status)) return;
   const p = await prisma.product.update({ where: { id }, data: { status } });
   refreshCatalog();
-  back(text(form, "back", 200) || `/admin/products/${p.id}`, "Statut du modèle mis à jour.");
+  back(text(form, "back", 200) || `/admin/products/${p.id}`, (await getT()).t.msg.productStatusUpdated);
 }
 
 export async function saveProduct(form: FormData) {
   await requireAdmin();
+  const { t } = await getT();
   const id = text(form, "id", 50);
   const manufacturerId = text(form, "manufacturerId", 50);
   const name = text(form, "name", 120);
   const path = id ? `/admin/products/${id}` : `/admin/products/new?maker=${manufacturerId}`;
-  if (!name || !manufacturerId) back(path, "Le nom et le constructeur sont obligatoires.", "error");
+  if (!name || !manufacturerId) back(path, t.msg.productRequired, "error");
   const maker = await prisma.manufacturer.findUnique({ where: { id: manufacturerId }, select: { slug: true } });
-  if (!maker) back(path, "Constructeur introuvable.", "error");
+  if (!maker) back(path, t.msg.makerNotFound, "error");
 
   let slug = slugify(text(form, "slug", 80));
   const taken = async (s: string) => !!(await prisma.product.findFirst({ where: { slug: s, NOT: id ? { id } : undefined } }));
@@ -165,8 +185,8 @@ export async function saveProduct(form: FormData) {
 
   const newPhotos = filesOf(form, "photos");
   const plan = filesOf(form, "plan")[0];
-  for (const f of newPhotos) if (checkFile(f)) back(path, checkFile(f)!, "error");
-  if (plan && checkFile(plan, true)) back(path, checkFile(plan, true)!, "error");
+  for (const f of newPhotos) if (fileError(t, f)) back(path, fileError(t, f)!, "error");
+  if (plan && fileError(t, plan, true)) back(path, fileError(t, plan, true)!, "error");
 
   const existing = id ? await prisma.product.findUnique({ where: { id }, select: { images: true, floorPlanUrl: true } }) : null;
   const removed = new Set(form.getAll("removeImage").map(String));
@@ -211,14 +231,14 @@ export async function saveProduct(form: FormData) {
   };
   const saved = id ? await prisma.product.update({ where: { id }, data }) : await prisma.product.create({ data: { ...data, status: "PENDING" } });
   refreshCatalog();
-  back(`/admin/products/${saved.id}`, "Modèle enregistré.");
+  back(`/admin/products/${saved.id}`, t.msg.productSaved);
 }
 
 export async function deleteProduct(form: FormData) {
   await requireAdmin();
   const p = await prisma.product.delete({ where: { id: text(form, "id", 50) } });
   refreshCatalog();
-  back(`/admin/makers/${p.manufacturerId}`, "Modèle supprimé.");
+  back(`/admin/makers/${p.manufacturerId}`, (await getT()).t.msg.productDeleted);
 }
 
 // ---------- Demandes (leads) ----------
@@ -230,9 +250,10 @@ export async function resendLead(form: FormData) {
     include: { manufacturer: true, product: true },
   });
   if (!lead) return;
-  if (!mailEnabled()) back("/admin/leads", "Envoi impossible : ajoutez RESEND_API_KEY dans .env.", "error");
+  const { t } = await getT();
+  if (!mailEnabled()) back("/admin/leads", t.msg.mailOff, "error");
   const to = lead.manufacturer?.contactEmail || lead.manufacturer?.email;
-  if (!to) back("/admin/leads", "Ce constructeur n'a pas d'e-mail de contact (à compléter dans sa fiche).", "error");
+  if (!to) back("/admin/leads", t.msg.noMakerEmail, "error");
   const r = await sendMail({
     to: [to!],
     replyTo: lead.email,
@@ -258,11 +279,11 @@ export async function resendLead(form: FormData) {
     where: { id: lead.id },
     data: r.ok ? { status: "SENT", sentAt: new Date(), emailError: null } : { status: "FAILED", emailError: r.error },
   });
-  back("/admin/leads", r.ok ? "E-mail envoyé au constructeur." : `Échec : ${r.ok ? "" : r.error}`, r.ok ? "ok" : "error");
+  back("/admin/leads", r.ok ? t.msg.leadSent : t.msg.leadFailed(r.error), r.ok ? "ok" : "error");
 }
 
 export async function archiveLead(form: FormData) {
   await requireAdmin();
   await prisma.quoteRequest.update({ where: { id: text(form, "id", 50) }, data: { status: "ARCHIVED" } });
-  back("/admin/leads", "Demande archivée.");
+  back("/admin/leads", (await getT()).t.msg.leadArchived);
 }

@@ -48,6 +48,7 @@ const si: PartialMessages = {
     menu: "මෙනුව",
     categories: "වර්ග",
     advertise: "අප සමඟ දැන්වීම් පළ කරන්න",
+    privacy: "රහස්‍යතා ප්‍රතිපත්තිය",
     disclaimer: "මිල ගණන් ඇස්තමේන්තු පමණි. නවතම තොරතුරු සඳහා එක් එක් නිෂ්පාදකයා අමතන්න.",
   },
   compareBar: { list: "සැසඳුම් ලැයිස්තුව", clear: "හිස් කරන්න", compare: "සසඳන්න" },

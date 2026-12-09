@@ -71,12 +71,12 @@ export const supabaseAdmin = () =>
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-/** Vérifie e-mail + mot de passe et ouvre la session. Message d'erreur volontairement vague. */
-export async function login(email: string, password: string): Promise<string | null> {
+/** Vérifie e-mail + mot de passe et ouvre la session. Erreur volontairement vague ("invalid"). */
+export async function login(email: string, password: string): Promise<"invalid" | null> {
   const normalized = email.trim().toLowerCase();
-  if (!adminEmails().includes(normalized)) return "E-mail ou mot de passe incorrect.";
+  if (!adminEmails().includes(normalized)) return "invalid";
   const { data, error } = await supabaseAnon().auth.signInWithPassword({ email: normalized, password });
-  if (error || !data.user) return "E-mail ou mot de passe incorrect.";
+  if (error || !data.user) return "invalid";
   const exp = Math.floor(Date.now() / 1000) + MAX_AGE;
   (await cookies()).set(ADMIN_COOKIE, encode({ email: normalized, uid: data.user.id, exp }), {
     httpOnly: true,
@@ -92,10 +92,15 @@ export async function logout() {
   (await cookies()).delete(ADMIN_COOKIE);
 }
 
-export async function changePassword(session: Session, current: string, next: string): Promise<string | null> {
-  if (next.length < 12) return "Le nouveau mot de passe doit contenir au moins 12 caractères.";
+/** Erreur : "short" (moins de 12 caractères), "wrong" (mot de passe actuel), ou message Supabase. */
+export async function changePassword(
+  session: Session,
+  current: string,
+  next: string,
+): Promise<{ code: "short" | "wrong" } | { code: "supabase"; message: string } | null> {
+  if (next.length < 12) return { code: "short" };
   const { error: wrong } = await supabaseAnon().auth.signInWithPassword({ email: session.email, password: current });
-  if (wrong) return "Mot de passe actuel incorrect.";
+  if (wrong) return { code: "wrong" };
   const { error } = await supabaseAdmin().auth.admin.updateUserById(session.uid, { password: next });
-  return error ? `Erreur Supabase : ${error.message}` : null;
+  return error ? { code: "supabase", message: error.message } : null;
 }

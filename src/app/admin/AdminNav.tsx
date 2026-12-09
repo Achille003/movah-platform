@@ -4,14 +4,16 @@ import { usePathname } from "next/navigation";
 import { BarChart3, Building2, Inbox, Receipt, UserCog } from "lucide-react";
 
 const items = [
-  { href: "/admin", label: "Tableau de bord", icon: BarChart3 },
-  { href: "/admin/makers", label: "Constructeurs", icon: Building2, badge: "pending" },
-  { href: "/admin/leads", label: "Demandes", icon: Inbox, badge: "leads" },
-  { href: "/admin/billing", label: "Facturation", icon: Receipt },
-  { href: "/admin/account", label: "Mon compte", icon: UserCog },
+  { href: "/admin", key: "dashboard", icon: BarChart3 },
+  { href: "/admin/makers", key: "makers", icon: Building2, badge: "pending" },
+  { href: "/admin/leads", key: "leads", icon: Inbox, badge: "leads" },
+  { href: "/admin/billing", key: "billing", icon: Receipt },
+  { href: "/admin/account", key: "account", icon: UserCog },
 ] as const;
 
-export default function AdminNav({ pending, leads }: { pending: number; leads: number }) {
+type Labels = Record<(typeof items)[number]["key"], string>;
+
+export default function AdminNav({ pending, leads, labels }: { pending: number; leads: number; labels: Labels }) {
   const path = usePathname();
   const counts = { pending, leads };
   return (
@@ -27,7 +29,7 @@ export default function AdminNav({ pending, leads }: { pending: number; leads: n
               active ? "bg-white text-movah-burgundy" : "text-white/80 hover:bg-white/10"
             }`}
           >
-            <it.icon className="size-4" /> {it.label}
+            <it.icon className="size-4" /> {labels[it.key]}
             {n > 0 && <span className="ml-auto rounded-full bg-movah-red px-1.5 text-xs text-white">{n}</span>}
           </Link>
         );

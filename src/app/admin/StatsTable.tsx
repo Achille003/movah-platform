@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { fmtYen, type MakerStats } from "@/lib/stats";
 import { StatusBadge } from "./ui";
+import { getT } from "./i18n";
 
 /** Tableau par constructeur : la base de la facturation. */
-export default function StatsTable({ rows, showStatus = true }: { rows: MakerStats[]; showStatus?: boolean }) {
+export default async function StatsTable({ rows, showStatus = true }: { rows: MakerStats[]; showStatus?: boolean }) {
+  const { t: all } = await getT();
+  const t = all.table;
   const total = rows.reduce(
     (t, r) => ({ visitors: t.visitors + r.visitors, billable: t.billable + r.billable, leads: t.leads + r.leads, amount: t.amount + r.amount }),
     { visitors: 0, billable: 0, leads: 0, amount: 0 },
@@ -13,18 +16,22 @@ export default function StatsTable({ rows, showStatus = true }: { rows: MakerSta
       <table className="w-full min-w-[900px] text-sm">
         <thead className="bg-movah-rose text-left text-xs">
           <tr>
-            <th className="p-3">Constructeur</th>
-            {showStatus && <th className="p-3">Statut</th>}
-            <th className="p-3 text-right" title="Navigateurs distincts ayant interagi avec ce constructeur">Visiteurs uniques</th>
-            <th className="p-3 text-right">Vues page</th>
-            <th className="p-3 text-right">Vues modèles</th>
-            <th className="p-3 text-right">Clics site</th>
-            <th className="p-3 text-right">Clics tél.</th>
-            <th className="p-3 text-right" title="Information, non facturé">Comparateur</th>
-            <th className="p-3 text-right font-black">Clics facturables</th>
-            <th className="p-3 text-right font-black">Demandes</th>
-            <th className="p-3 text-right">Tarifs (clic / demande)</th>
-            <th className="p-3 text-right font-black">Montant</th>
+            <th className="p-3">{t.maker}</th>
+            {showStatus && <th className="p-3">{t.status}</th>}
+            <th className="p-3 text-right" title={t.visitorsHint}>
+              {t.visitors}
+            </th>
+            <th className="p-3 text-right">{t.makerViews}</th>
+            <th className="p-3 text-right">{t.productViews}</th>
+            <th className="p-3 text-right">{t.websiteClicks}</th>
+            <th className="p-3 text-right">{t.phoneClicks}</th>
+            <th className="p-3 text-right" title={t.compareHint}>
+              {t.compare}
+            </th>
+            <th className="p-3 text-right font-black">{t.billable}</th>
+            <th className="p-3 text-right font-black">{t.leads}</th>
+            <th className="p-3 text-right">{t.rates}</th>
+            <th className="p-3 text-right font-black">{t.amount}</th>
           </tr>
         </thead>
         <tbody>
@@ -58,9 +65,9 @@ export default function StatsTable({ rows, showStatus = true }: { rows: MakerSta
         <tfoot className="border-t-2 border-movah-burgundy font-black">
           <tr>
             <td className="p-3" colSpan={showStatus ? 2 : 1}>
-              Total
+              {all.common.total}
             </td>
-            <td className="p-3 text-right" title="Somme par constructeur (un visiteur peut compter chez plusieurs constructeurs)">
+            <td className="p-3 text-right" title={t.totalVisitorsHint}>
               {total.visitors}
             </td>
             <td colSpan={5} />

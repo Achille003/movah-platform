@@ -27,14 +27,10 @@ const KEY = "movah-locale";
 let current: Locale | null = null;
 const listeners = new Set<() => void>();
 
+// Japonais par défaut pour tout le monde : une autre langue seulement si le visiteur l'a choisie.
 function detect(): Locale {
   const saved = localStorage.getItem(KEY);
-  if (isLocale(saved)) return saved;
-  for (const lang of navigator.languages ?? [navigator.language]) {
-    const base = lang.toLowerCase().split("-")[0];
-    if (isLocale(base)) return base;
-  }
-  return "en";
+  return isLocale(saved) ? saved : defaultLocale;
 }
 
 const read = () => (current ??= detect());

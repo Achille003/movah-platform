@@ -47,6 +47,7 @@ const fr: Messages = {
     menu: "Menu",
     categories: "Catégories",
     advertise: "Faire de la publicité",
+    privacy: "Politique de confidentialité",
     partners: "Fabricants : référencez-vous",
     disclaimer: "Les prix sont indicatifs. Vérifiez les dernières informations auprès de chaque fabricant.",
   },

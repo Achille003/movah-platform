@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ProductExplorer from "./ProductExplorer";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "Catalogue / モバイルハウスを探す" };
+export const metadata: Metadata = { title: "Catalogue / トレーラーハウスを探す" };
 
 export default async function ProductsPage({
   searchParams,

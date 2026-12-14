@@ -18,11 +18,11 @@ const notoSansJP = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   title: {
-    default: "MOVAH｜トレーラーハウス・モバイルハウス比較",
+    default: "MOVAH｜トレーラーハウス比較",
     template: "%s｜MOVAH",
   },
   description:
-    "トレーラーハウス・モバイルハウスのメーカーと製品を探して、比べて、選べる比較プラットフォーム。",
+    "トレーラーハウスのメーカーと製品を探して、比べて、選べる比較プラットフォーム。",
   applicationName: "MOVAH",
   appleWebApp: { capable: true, title: "MOVAH", statusBarStyle: "default" },
   formatDetection: { telephone: false },

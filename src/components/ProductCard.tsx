@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
+import { Check, Mail, Plus } from "lucide-react";
 import { useCompare } from "./CompareProvider";
 import HouseVisual from "./HouseVisual";
 import type { Product } from "@/data/catalog";
@@ -62,18 +62,21 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         </dl>
         <div className="mt-auto flex gap-2 pt-4">
-          <Link href={`/products/${product.id}`} className="btn-outline flex-1 px-3! py-2!">
+          <Link href={`/products/${product.id}`} className="btn-outline flex-1 px-3! py-2! text-sm whitespace-nowrap">
             {t("common.details")}
           </Link>
           <button
             onClick={() => toggle(product.id)}
-            className={`flex-1 px-3! py-2! ${selected ? "btn-primary" : "btn-accent"}`}
+            className={`flex-1 px-3! py-2! text-sm whitespace-nowrap ${selected ? "btn-primary" : "btn-accent"}`}
             aria-pressed={selected}
           >
             {selected ? <Check className="size-4" /> : <Plus className="size-4" />}
             {selected ? t("common.inCompare") : t("common.addToCompare")}
           </button>
         </div>
+        <Link href={`/contact?product=${product.id}`} className="btn-primary mt-2 w-full px-3! py-2! text-sm">
+          <Mail className="size-4" /> {t("common.requestQuote")}
+        </Link>
       </div>
     </article>
   );

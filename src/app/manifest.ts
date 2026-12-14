@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "MOVAH｜モバイルハウス比較",
+    name: "MOVAH｜トレーラーハウス比較",
     short_name: "MOVAH",
-    description: "トレーラーハウス・モバイルハウスを探して、比べて、選べる比較プラットフォーム",
+    description: "トレーラーハウスを探して、比べて、選べる比較プラットフォーム",
     lang: "ja",
     start_url: "/",
     scope: "/",
@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "モバイルハウスを探す", url: "/products" },
+      { name: "トレーラーハウスを探す", url: "/products" },
       { name: "比較する", url: "/compare" },
       { name: "費用シミュレーター", url: "/simulator" },
     ],

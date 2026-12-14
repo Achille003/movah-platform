@@ -42,7 +42,7 @@ const fr: Messages = {
   },
   footer: {
     about:
-      "Une plateforme pour trouver, comparer, choisir et contacter des trailer houses et maisons mobiles. Nous relions fabricants et utilisateurs pour élargir les possibilités de la vie mobile.",
+      "Une plateforme pour trouver, comparer, choisir et contacter des trailer houses. Nous relions fabricants et utilisateurs pour élargir les possibilités de la vie mobile.",
     tagline: "Explorez plus. Choisissez mieux.",
     menu: "Menu",
     categories: "Catégories",
@@ -77,7 +77,7 @@ const fr: Messages = {
   home: {
     title1: "Votre espace.",
     title2: "Vos possibilités.",
-    lead: "MOVAH ouvre de nouvelles façons de vivre et rend la découverte et le choix d’une maison mobile plus simples et plus accessibles.",
+    lead: "MOVAH ouvre de nouvelles façons de vivre et rend la découverte et le choix d’une trailer house plus simples et plus accessibles.",
     searchPlaceholder: "Modèle ou fabricant",
     search: "Rechercher",
     statModels: "Modèles",
@@ -101,9 +101,9 @@ const fr: Messages = {
     simulateCta: "Estimer le coût",
     tableItem: "Critère",
     makersTitle: "Fabricants à la une",
-    visionTitle: "Rendre la maison mobile plus accessible.",
+    visionTitle: "Rendre la trailer house plus accessible.",
     visionText:
-      "Nous construisons un écosystème connecté qui accompagne chaque étape d’une maison mobile : découverte, achat, installation, gestion, revente et réutilisation.",
+      "Nous construisons un écosystème connecté qui accompagne chaque étape d’une trailer house : découverte, achat, installation, gestion, revente et réutilisation.",
     step1t: "Plateforme de comparaison, référencement et publicité",
     step1: "Informations fabricants et produits centralisées, comparaison et demandes de devis.",
     step2t: "Achat, transport, installation et gestion",
@@ -112,10 +112,10 @@ const fr: Messages = {
     step3: "Location et partage, échanges culturels, réseau de soutien en cas de catastrophe.",
     teamTitle: "L’équipe MOVAH",
     contactTitle: "Une question ? Envie d’être référencé ? Écrivez-nous",
-    contactText: "Que vous cherchiez une maison mobile ou que vous soyez un fabricant intéressé par la publicité, l’équipe MOVAH vous accompagne.",
+    contactText: "Que vous cherchiez une trailer house ou que vous soyez un fabricant intéressé par la publicité, l’équipe MOVAH vous accompagne.",
   },
   products: {
-    title: "Rechercher une maison mobile",
+    title: "Rechercher une trailer house",
     lead: "Filtrez selon vos critères et ajoutez des modèles à votre comparaison.",
     filters: "Filtres",
     keyword: "Mot-clé",
@@ -229,14 +229,14 @@ const fr: Messages = {
     sameBudget: "Autres modèles dans le même budget",
   },
   about: {
-    title: "M + Maison + Mouvement = MOVAH",
+    title: "Move + Value + House = MOVAH",
     lead: "Notre raison d’être : rendre la vie mobile plus accessible en aidant chacun à trouver, comparer et contacter les maisons et services adaptés à ses besoins.",
     missionTitle: "Notre mission",
     mission:
-      "Simplifier la recherche de maisons mobiles grâce à une plateforme numérique accessible réunissant informations produits, informations fabricants, comparaison des prix et accompagnement personnalisé.",
+      "Simplifier la recherche de trailer houses grâce à une plateforme numérique accessible réunissant informations produits, informations fabricants, comparaison des prix et accompagnement personnalisé.",
     visionTitle: "Notre vision",
     vision:
-      "Construire un écosystème connecté qui accompagne chaque étape d’une maison mobile : découverte, acquisition, installation, gestion, revente et réutilisation future.",
+      "Construire un écosystème connecté qui accompagne chaque étape d’une trailer house : découverte, acquisition, installation, gestion, revente et réutilisation future.",
     valuesTitle: "Nos valeurs",
     v1t: "Liberté",
     v1: "Soutenir la diversité des modes de vie et des possibilités de logement.",
@@ -256,22 +256,21 @@ const fr: Messages = {
     storyTitle: "Qui sommes-nous ?",
     university: "iU — Université professionnelle d’information, de management et d’innovation",
     story1: "Nous sommes trois étudiants de l’iU, l’Université professionnelle d’information, de management et d’innovation.",
-    story2:
-      "Biyack Achille vient du Cameroun. Avant de venir au Japon, Biyack Achille suivait des études universitaires tout en travaillant comme ingénieur web. Avec un intérêt de longue date pour la technologie, l’IA et le business, Biyack Achille a pour objectif de transformer des idées en services et en entreprises concrètes.",
-    story3: "Furukawa Hayato, qui étudie au Japon, relève de nouveaux défis avec passion et a fondé notre projet.",
-    story4: "Sudo, qui étudie également le management de l’information et l’innovation à l’iU, fait aussi partie de l’équipe.",
+    story2: "Biyack Bi Gwet Achille Florent vient du Cameroun, s’intéresse de près à la technologie, à l’IA et au business, et veut transformer des idées en services et en entreprises bien réels.",
+    story3: "Furukawa Hayato relève de nouveaux défis avec passion et assure la direction générale (CEO) de MOVAH.",
+    story4: "Sudo, qui étudie aussi le management de l’information et l’innovation à iU, fait partie de l’équipe fondatrice. Nous avons fondé MOVAH à trois.",
     story5:
       "Nous avons chacun des expériences et des façons de penser différentes, mais nous partageons la même envie : créer de nouvelles idées et des choses utiles à la société. Au-delà des différences de nationalité et de culture, nous voulons apprendre, relever des défis et grandir ensemble en tirant parti des forces de chacun.",
     story6: "Notre histoire ne fait que commencer. Mais nous ne nous contentons pas de parler de nos rêves : nous construisons l’avenir de nos propres mains.",
     teamTitle: "L’équipe",
   },
   team: {
-    furukawaRole: "Fondateur",
-    furukawaBio: "Relève de nouveaux défis avec passion. À l’origine du projet MOVAH.",
-    biyackRole: "Ingénieur web",
-    biyackBio: "Originaire du Cameroun. Ingénieur web pendant ses études universitaires au pays. Grand intérêt pour la technologie, l’IA et le business.",
-    sudoRole: "Membre",
-    sudoBio: "Membre de l’équipe, étudie le management de l’information et l’innovation à l’iU.",
+    furukawaRole: "Cofondation · CEO",
+    furukawaBio: "Cofondation et direction générale de MOVAH. Relève les nouveaux défis avec passion.",
+    biyackRole: "Cofondation",
+    biyackBio: "Cofondation de MOVAH. Originaire du Cameroun ; grand intérêt pour la technologie, l’IA et le business.",
+    sudoRole: "Cofondation · Membre",
+    sudoBio: "Cofondation de MOVAH. Études en management de l’information et innovation à iU.",
   },
   contact: {
     title: "Contact et demande de devis",
@@ -308,7 +307,7 @@ const fr: Messages = {
   },
   partners: {
     title: "Référencer votre entreprise sur MOVAH",
-    lead: "Pour les constructeurs et revendeurs de trailer houses et maisons mobiles. Envoyez-nous les informations de votre entreprise et de vos produits avec le formulaire ci-dessous. MOVAH les vérifie avant publication et vous contactera pour les conditions de référencement.",
+    lead: "Pour les constructeurs et revendeurs de trailer houses. Envoyez-nous les informations de votre entreprise et de vos produits avec le formulaire ci-dessous. MOVAH les vérifie avant publication et vous contactera pour les conditions de référencement.",
     required: "Obligatoire",
     secCompany: "Entreprise",
     secContact: "Personne de contact (non affichée sur le site)",
@@ -374,7 +373,7 @@ const fr: Messages = {
     errGeneric: "L’envoi a échoué. Réessayez plus tard.",
     errOffline: "Vous êtes hors ligne : le formulaire ne peut pas être envoyé.",
     ctaTitle: "Constructeurs et revendeurs",
-    ctaText: "Référencez vos produits sur MOVAH et entrez en contact avec les personnes qui cherchent une maison mobile.",
+    ctaText: "Référencez vos produits sur MOVAH et entrez en contact avec les personnes qui cherchent une trailer house.",
     ctaButton: "Demander un référencement",
   },
 };

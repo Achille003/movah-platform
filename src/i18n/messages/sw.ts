@@ -43,7 +43,7 @@ const sw: PartialMessages = {
   },
   footer: {
     about:
-      "Jukwaa la kutafuta, kulinganisha, kuchagua na kuwasiliana kuhusu nyumba za trela na nyumba zinazohamishika. Tunawaunganisha watengenezaji na watumiaji ili kupanua uwezekano wa maisha ya kuhamahama.",
+      "Jukwaa la kutafuta, kulinganisha, kuchagua na kuwasiliana kuhusu nyumba za trela. Tunawaunganisha watengenezaji na watumiaji ili kupanua uwezekano wa maisha ya kuhamahama.",
     tagline: "Gundua zaidi. Chagua vizuri zaidi.",
     menu: "Menyu",
     categories: "Aina",
@@ -77,7 +77,7 @@ const sw: PartialMessages = {
   home: {
     title1: "Nafasi yako.",
     title2: "Uwezekano wako.",
-    lead: "MOVAH inafungua njia mpya za kuishi na kufanya ugunduzi na uchaguzi wa nyumba inayohamishika kuwa rahisi na karibu zaidi.",
+    lead: "MOVAH inafungua njia mpya za kuishi na kufanya ugunduzi na uchaguzi wa nyumba ya trela kuwa rahisi na karibu zaidi.",
     searchPlaceholder: "Tafuta modeli au mtengenezaji",
     search: "Tafuta",
     statModels: "Modeli",
@@ -101,9 +101,9 @@ const sw: PartialMessages = {
     simulateCta: "Kadiria gharama",
     tableItem: "Kipengele",
     makersTitle: "Watengenezaji maalum",
-    visionTitle: "Kufanya nyumba zinazohamishika ziwe karibu zaidi.",
+    visionTitle: "Kufanya nyumba za trela ziwe karibu zaidi.",
     visionText:
-      "Tunajenga mfumo uliounganishwa unaosaidia kila hatua ya nyumba inayohamishika: ugunduzi, ununuzi, usimikaji, usimamizi, uuzaji upya na matumizi ya baadaye.",
+      "Tunajenga mfumo uliounganishwa unaosaidia kila hatua ya nyumba ya trela: ugunduzi, ununuzi, usimikaji, usimamizi, uuzaji upya na matumizi ya baadaye.",
     step1t: "Jukwaa la ulinganisho, orodha na matangazo",
     step1: "Taarifa za watengenezaji na bidhaa mahali pamoja, ulinganisho na maombi ya nukuu.",
     step2t: "Ununuzi, usafirishaji, usimikaji na usimamizi",
@@ -112,10 +112,10 @@ const sw: PartialMessages = {
     step3: "Kukodisha na kushiriki, mabadilishano ya kitamaduni na mtandao wa msaada wakati wa maafa.",
     teamTitle: "Timu ya MOVAH",
     contactTitle: "Una swali? Unataka kuorodheshwa? Wasiliana nasi",
-    contactText: "Ikiwa unatafuta nyumba inayohamishika au wewe ni mtengenezaji anayetaka kutangaza, timu ya MOVAH iko tayari kukusaidia.",
+    contactText: "Ikiwa unatafuta nyumba ya trela au wewe ni mtengenezaji anayetaka kutangaza, timu ya MOVAH iko tayari kukusaidia.",
   },
   products: {
-    title: "Tafuta nyumba zinazohamishika",
+    title: "Tafuta nyumba za trela",
     lead: "Chuja kwa vigezo vyako na uongeze modeli kwenye orodha ya ulinganisho.",
     filters: "Vichujio",
     keyword: "Neno kuu",
@@ -225,14 +225,14 @@ const sw: PartialMessages = {
     sameBudget: "Modeli nyingine ndani ya bajeti hiyo",
   },
   about: {
-    title: "M + Nyumba + Mwendo = MOVAH",
+    title: "Move + Value + House = MOVAH",
     lead: "Lengo letu ni kufanya maisha ya kuhamahama yawe rahisi kwa kuwasaidia watu kupata, kulinganisha na kuwasiliana na nyumba na huduma zinazofaa mahitaji yao.",
     missionTitle: "Dhamira yetu",
     mission:
-      "Kurahisisha utafutaji wa nyumba zinazohamishika kupitia jukwaa la kidijitali linalounganisha taarifa za bidhaa, taarifa za watengenezaji, ulinganisho wa bei na msaada binafsi.",
+      "Kurahisisha utafutaji wa nyumba za trela kupitia jukwaa la kidijitali linalounganisha taarifa za bidhaa, taarifa za watengenezaji, ulinganisho wa bei na msaada binafsi.",
     visionTitle: "Maono yetu",
     vision:
-      "Kujenga mfumo uliounganishwa unaosaidia kila hatua ya nyumba inayohamishika, kuanzia ugunduzi na ununuzi hadi usimikaji, usimamizi, uuzaji upya na matumizi ya baadaye.",
+      "Kujenga mfumo uliounganishwa unaosaidia kila hatua ya nyumba ya trela, kuanzia ugunduzi na ununuzi hadi usimikaji, usimamizi, uuzaji upya na matumizi ya baadaye.",
     valuesTitle: "Maadili yetu",
     v1t: "Uhuru",
     v1: "Kusaidia mitindo mbalimbali ya maisha na uwezekano wa makazi.",
@@ -252,22 +252,21 @@ const sw: PartialMessages = {
     storyTitle: "Kuhusu sisi",
     university: "iU — Chuo Kikuu cha Kitaaluma cha Usimamizi wa Taarifa na Ubunifu",
     story1: "Sisi ni wanafunzi watatu wa iU, Chuo Kikuu cha Kitaaluma cha Usimamizi wa Taarifa na Ubunifu.",
-    story2:
-      "Biyack Achille anatoka Kamerun. Kabla ya kuja Japani, alisoma chuo kikuu nyumbani huku akifanya kazi kama mhandisi wa wavuti. Kwa muda mrefu amekuwa na shauku kubwa katika teknolojia, AI na biashara, na lengo lake ni kugeuza mawazo kuwa huduma na biashara halisi.",
-    story3: "Furukawa Hayato ni mwanafunzi wa Kijapani anayekabili changamoto mpya kwa shauku, na ndiye mwanzilishi wa mradi wetu.",
-    story4: "Sudo, ambaye pia anasoma usimamizi wa taarifa na ubunifu katika iU, ni mwanachama wa timu yetu.",
+    story2: "Biyack Bi Gwet Achille Florent anatoka Kamerun, ana shauku kubwa katika teknolojia, AI na biashara, na lengo ni kugeuza mawazo kuwa huduma na biashara halisi.",
+    story3: "Furukawa Hayato ni mwanafunzi wa Kijapani anayekabili changamoto mpya kwa shauku, na ni mwanzilishi mwenza na Mkurugenzi Mtendaji wa MOVAH.",
+    story4: "Sudo, ambaye pia anasoma usimamizi wa taarifa na ubunifu katika iU, ni mwanzilishi mwenza. Sisi watatu tulianzisha MOVAH pamoja.",
     story5:
       "Kila mmoja wetu ana uzoefu na mtazamo tofauti, lakini tuna nia moja: kubuni mawazo mapya na kutengeneza vitu vyenye manufaa kwa jamii. Zaidi ya tofauti za utaifa na utamaduni, tunataka kujifunza, kukabili changamoto na kukua pamoja huku tukitumia nguvu za kila mmoja.",
     story6: "Hadithi yetu ndiyo kwanza imeanza. Lakini hatuzungumzii ndoto tu — tunajenga mustakabali kwa mikono yetu wenyewe.",
     teamTitle: "Timu yetu",
   },
   team: {
-    furukawaRole: "Mwanzilishi",
-    furukawaBio: "Mwanafunzi wa Kijapani anayekabili changamoto mpya kwa shauku. Alianzisha mradi wa MOVAH.",
-    biyackRole: "Mhandisi wa wavuti",
-    biyackBio: "Kutoka Kamerun. Alifanya kazi kama mhandisi wa wavuti akiwa chuo kikuu nyumbani. Ana shauku katika teknolojia, AI na biashara.",
-    sudoRole: "Mwanachama",
-    sudoBio: "Mwanatimu anayesoma usimamizi wa taarifa na ubunifu katika iU.",
+    furukawaRole: "Mwanzilishi mwenza · Mkurugenzi Mtendaji",
+    furukawaBio: "Mwanzilishi mwenza na Mkurugenzi Mtendaji wa MOVAH. Mwanafunzi wa Kijapani anayekabili changamoto mpya kwa shauku.",
+    biyackRole: "Mwanzilishi mwenza",
+    biyackBio: "Mwanzilishi mwenza kutoka Kamerun, mwenye shauku katika teknolojia, AI na biashara.",
+    sudoRole: "Mwanzilishi mwenza · Mwanachama",
+    sudoBio: "Mwanzilishi mwenza wa MOVAH, anasoma usimamizi wa taarifa na ubunifu katika iU.",
   },
   contact: {
     title: "Mawasiliano na ombi la nukuu",

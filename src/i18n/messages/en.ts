@@ -42,7 +42,7 @@ const en: Messages = {
   },
   footer: {
     about:
-      "A comparison platform to find, compare, choose and connect with trailer houses and mobile houses. We connect manufacturers and users to expand the possibilities of mobile living.",
+      "A comparison platform to find, compare, choose and connect with trailer houses. We connect manufacturers and users to expand the possibilities of mobile living.",
     tagline: "Explore more. Choose better.",
     menu: "Menu",
     categories: "Categories",
@@ -77,7 +77,7 @@ const en: Messages = {
   home: {
     title1: "Your space.",
     title2: "Your possibilities.",
-    lead: "MOVAH opens up new ways of living and makes discovering and choosing a mobile home simpler and more accessible.",
+    lead: "MOVAH opens up new ways of living and makes discovering and choosing a trailer house simpler and more accessible.",
     searchPlaceholder: "Search models or makers",
     search: "Search",
     statModels: "Models",
@@ -101,9 +101,9 @@ const en: Messages = {
     simulateCta: "Estimate the cost",
     tableItem: "Item",
     makersTitle: "Featured manufacturers",
-    visionTitle: "Making mobile homes more accessible.",
+    visionTitle: "Making trailer houses more accessible.",
     visionText:
-      "We are building a connected ecosystem that supports every stage of a mobile home: discovery, purchase, installation, management, resale and future reuse.",
+      "We are building a connected ecosystem that supports every stage of a trailer house: discovery, purchase, installation, management, resale and future reuse.",
     step1t: "Comparison, listing & advertising platform",
     step1: "Manufacturer and product information in one place, comparison and quote requests.",
     step2t: "Purchase, transport, installation & management",
@@ -112,10 +112,10 @@ const en: Messages = {
     step3: "Rental and sharing, cultural exchange and a disaster support network.",
     teamTitle: "The MOVAH team",
     contactTitle: "Questions? Want to be listed? Get in touch",
-    contactText: "Whether you are looking for a mobile home or are a manufacturer interested in advertising, the MOVAH team is here to help.",
+    contactText: "Whether you are looking for a trailer house or are a manufacturer interested in advertising, the MOVAH team is here to help.",
   },
   products: {
-    title: "Find mobile homes",
+    title: "Find trailer houses",
     lead: "Filter by your criteria and add models to your comparison list.",
     filters: "Filters",
     keyword: "Keyword",
@@ -229,14 +229,14 @@ const en: Messages = {
     sameBudget: "Other models within the same budget",
   },
   about: {
-    title: "M + Home + Motion = MOVAH",
+    title: "Move + Value + House = MOVAH",
     lead: "Our purpose is to make mobile living more accessible by helping people find, compare and connect with the homes and services that fit their needs.",
     missionTitle: "Our mission",
     mission:
-      "To simplify the search for mobile homes with an accessible digital platform that brings together product information, manufacturer information, price comparison and personal support.",
+      "To simplify the search for trailer houses with an accessible digital platform that brings together product information, manufacturer information, price comparison and personal support.",
     visionTitle: "Our vision",
     vision:
-      "To build a connected ecosystem supporting every stage of a mobile home, from discovery and purchase to installation, management, resale and future reuse.",
+      "To build a connected ecosystem supporting every stage of a trailer house, from discovery and purchase to installation, management, resale and future reuse.",
     valuesTitle: "Our values",
     v1t: "Freedom",
     v1: "Supporting diverse lifestyles and housing possibilities.",
@@ -256,22 +256,21 @@ const en: Messages = {
     storyTitle: "About us",
     university: "iU — Professional University of Information and Management for Innovation",
     story1: "We are three students at iU, the Professional University of Information and Management for Innovation.",
-    story2:
-      "Biyack Achille is from Cameroon. Before coming to Japan, they studied at university while working as a web engineer. Long interested in technology, AI and business, their goal is to turn ideas into real services and businesses.",
-    story3: "Furukawa Hayato is a Japanese student who takes on new challenges with passion, and the founder of our project.",
-    story4: "Sudo, who also studies information management and innovation at iU, is part of our team too.",
+    story2: "Biyack Bi Gwet Achille Florent comes from Cameroon, has a strong interest in technology, AI and business, and aims to turn ideas into real services and businesses.",
+    story3: "Furukawa Hayato is a Japanese student who takes on new challenges with passion, and co-founder and CEO of MOVAH.",
+    story4: "Sudo, who also studies information management and innovation at iU, is a co-founder too. All three of us founded MOVAH together.",
     story5:
       "Each of us has different experiences and ways of thinking, but we share the same wish: to create new ideas and build things that are useful to society. Beyond differences of nationality and culture, we want to learn, take on challenges and grow together, making the most of each other’s strengths.",
     story6: "Our story has only just begun. But we don’t just talk about dreams — we are building the future with our own hands.",
     teamTitle: "Meet the team",
   },
   team: {
-    furukawaRole: "Founder",
-    furukawaBio: "A Japanese student who takes on new challenges with passion. Started the MOVAH project.",
-    biyackRole: "Web engineer",
-    biyackBio: "From Cameroon. Worked as a web engineer while at university at home. Strong interest in technology, AI and business.",
-    sudoRole: "Member",
-    sudoBio: "A teammate studying information management and innovation at iU.",
+    furukawaRole: "Co-founder & CEO",
+    furukawaBio: "Co-founder and CEO of MOVAH. A Japanese student who takes on new challenges with passion.",
+    biyackRole: "Co-founder",
+    biyackBio: "Co-founder from Cameroon, with a strong interest in technology, AI and business.",
+    sudoRole: "Co-founder · Member",
+    sudoBio: "Co-founder of MOVAH, studying information management and innovation at iU.",
   },
   contact: {
     title: "Contact & quote request",
@@ -308,7 +307,7 @@ const en: Messages = {
   },
   partners: {
     title: "List your company on MOVAH",
-    lead: "For trailer house and mobile home manufacturers and dealers. Send us your company and product information with the form below. MOVAH reviews it before publishing and will contact you about listing terms.",
+    lead: "For trailer house manufacturers and dealers. Send us your company and product information with the form below. MOVAH reviews it before publishing and will contact you about listing terms.",
     required: "Required",
     secCompany: "Company",
     secContact: "Contact person (not shown on the site)",
@@ -374,7 +373,7 @@ const en: Messages = {
     errGeneric: "Sending failed. Please try again later.",
     errOffline: "You are offline: the form cannot be sent.",
     ctaTitle: "Manufacturers and dealers",
-    ctaText: "List your products on MOVAH and connect with people looking for a mobile home.",
+    ctaText: "List your products on MOVAH and connect with people looking for a trailer house.",
     ctaButton: "Apply for a listing",
   },
 };

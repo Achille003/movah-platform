@@ -16,7 +16,7 @@ export const COMPANY = "MOVAH 株式会社";
 const ja: PrivacyDoc = {
   title: "プライバシーポリシー",
   updated: "制定日：2026年12月9日",
-  intro: `${COMPANY}（以下「当社」）は、トレーラーハウス・モバイルハウス比較プラットフォーム「MOVAH」（以下「本サービス」）における個人情報の取扱いについて、個人情報の保護に関する法律その他の関係法令を遵守し、以下のとおり定めます。`,
+  intro: `${COMPANY}（以下「当社」）は、トレーラーハウス比較プラットフォーム「MOVAH」（以下「本サービス」）における個人情報の取扱いについて、個人情報の保護に関する法律その他の関係法令を遵守し、以下のとおり定めます。`,
   sections: [
     {
       h: "1. 事業者",
@@ -84,7 +84,7 @@ const ja: PrivacyDoc = {
 const en: PrivacyDoc = {
   title: "Privacy policy",
   updated: "Effective: December 9, 2026",
-  intro: `${COMPANY} (“we”) complies with Japan's Act on the Protection of Personal Information and related laws, and handles personal information on MOVAH, our trailer house and mobile home comparison platform (the “Service”), as follows.`,
+  intro: `${COMPANY} (“we”) complies with Japan's Act on the Protection of Personal Information and related laws, and handles personal information on MOVAH, our trailer house comparison platform (the “Service”), as follows.`,
   sections: [
     { h: "1. Operator", items: [`Name: ${COMPANY}`, "Contact: the Service's contact form"] },
     {
@@ -149,7 +149,7 @@ const en: PrivacyDoc = {
 const fr: PrivacyDoc = {
   title: "Politique de confidentialité",
   updated: "En vigueur le 9 décembre 2026",
-  intro: `${COMPANY} (« nous ») respecte la loi japonaise sur la protection des informations personnelles et les lois associées, et traite les informations personnelles sur MOVAH, sa plateforme de comparaison de trailer houses et de maisons mobiles (le « Service »), de la manière suivante.`,
+  intro: `${COMPANY} (« nous ») respecte la loi japonaise sur la protection des informations personnelles et les lois associées, et traite les informations personnelles sur MOVAH, sa plateforme de comparaison de trailer houses (le « Service »), de la manière suivante.`,
   sections: [
     { h: "1. Responsable", items: [`Nom : ${COMPANY}`, "Contact : le formulaire de contact du Service"] },
     {

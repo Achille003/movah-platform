@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ACCESS_COOKIE, accessCookie, accessToken, checkPassword, comingSoon, hasAccess } from "@/lib/site-access";
+import { ACCESS_COOKIE, accessCookie, accessToken, checkPassword, comingSoon, hasAccess, publicUrl } from "@/lib/site-access";
 import { ADMIN_COOKIE, verifySession } from "@/lib/auth";
 
 // Pages toujours accessibles pendant le « Coming soon ».
@@ -21,16 +21,15 @@ export function proxy(req: NextRequest) {
   // Lien d'accès direct : https://www.movah.jp/?access=MOT_DE_PASSE
   const code = searchParams.get("access");
   if (code !== null) {
-    const url = req.nextUrl.clone();
-    url.searchParams.delete("access");
     if (checkPassword(code)) {
-      const res = NextResponse.redirect(url);
+      const rest = new URLSearchParams(searchParams);
+      rest.delete("access");
+      const qs = rest.toString();
+      const res = NextResponse.redirect(publicUrl(req.headers, `${pathname}${qs ? `?${qs}` : ""}`, req.url));
       res.cookies.set(ACCESS_COOKIE, accessToken(), accessCookie);
       return res;
     }
-    url.pathname = "/";
-    url.search = "?e=1";
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(publicUrl(req.headers, "/?e=1", req.url));
   }
 
   if (OPEN.some((r) => r.test(pathname))) return NextResponse.next();
@@ -38,7 +37,7 @@ export function proxy(req: NextRequest) {
 
   // L'adresse reste www.movah.jp : la page d'attente s'affiche à la place de l'accueil.
   if (pathname === "/") return NextResponse.rewrite(new URL(`/coming-soon${req.nextUrl.search}`, req.url));
-  return NextResponse.redirect(new URL("/", req.url));
+  return NextResponse.redirect(publicUrl(req.headers, "/", req.url));
 }
 
 export const config = {

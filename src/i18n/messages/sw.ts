@@ -254,7 +254,7 @@ const sw: PartialMessages = {
     story1: "Sisi ni wanafunzi watatu wa iU, Chuo Kikuu cha Kitaaluma cha Usimamizi wa Taarifa na Ubunifu.",
     story2: "Biyack Bi Gwet Achille Florent anatoka Kamerun, ana shauku kubwa katika teknolojia, AI na biashara, na lengo ni kugeuza mawazo kuwa huduma na biashara halisi.",
     story3: "Furukawa Hayato ni mwanafunzi wa Kijapani anayekabili changamoto mpya kwa shauku, na ni mwanzilishi mwenza na Mkurugenzi Mtendaji wa MOVAH.",
-    story4: "Sudo, ambaye pia anasoma usimamizi wa taarifa na ubunifu katika iU, ni mwanzilishi mwenza. Sisi watatu tulianzisha MOVAH pamoja.",
+    story4: "Sudo Genki, ambaye pia anasoma usimamizi wa taarifa na ubunifu katika iU, ni mwanzilishi mwenza. Sisi watatu tulianzisha MOVAH pamoja.",
     story5:
       "Kila mmoja wetu ana uzoefu na mtazamo tofauti, lakini tuna nia moja: kubuni mawazo mapya na kutengeneza vitu vyenye manufaa kwa jamii. Zaidi ya tofauti za utaifa na utamaduni, tunataka kujifunza, kukabili changamoto na kukua pamoja huku tukitumia nguvu za kila mmoja.",
     story6: "Hadithi yetu ndiyo kwanza imeanza. Lakini hatuzungumzii ndoto tu — tunajenga mustakabali kwa mikono yetu wenyewe.",

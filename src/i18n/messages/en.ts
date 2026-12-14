@@ -258,7 +258,7 @@ const en: Messages = {
     story1: "We are three students at iU, the Professional University of Information and Management for Innovation.",
     story2: "Biyack Bi Gwet Achille Florent comes from Cameroon, has a strong interest in technology, AI and business, and aims to turn ideas into real services and businesses.",
     story3: "Furukawa Hayato is a Japanese student who takes on new challenges with passion, and co-founder and CEO of MOVAH.",
-    story4: "Sudo, who also studies information management and innovation at iU, is a co-founder too. All three of us founded MOVAH together.",
+    story4: "Sudo Genki, who also studies information management and innovation at iU, is a co-founder too. All three of us founded MOVAH together.",
     story5:
       "Each of us has different experiences and ways of thinking, but we share the same wish: to create new ideas and build things that are useful to society. Beyond differences of nationality and culture, we want to learn, take on challenges and grow together, making the most of each other’s strengths.",
     story6: "Our story has only just begun. But we don’t just talk about dreams — we are building the future with our own hands.",

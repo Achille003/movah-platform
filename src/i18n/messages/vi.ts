@@ -243,7 +243,7 @@ const vi: PartialMessages = {
     story1: "Chúng tôi là ba sinh viên đang học tại iU, Đại học Chuyên nghiệp về Quản trị Thông tin và Đổi mới.",
     story2: "Biyack Bi Gwet Achille Florent đến từ Cameroon, rất quan tâm đến công nghệ, AI và kinh doanh, với mục tiêu biến ý tưởng thành dịch vụ và doanh nghiệp thực sự.",
     story3: "Furukawa Hayato là sinh viên Nhật Bản luôn nhiệt huyết với thử thách mới, đồng sáng lập kiêm CEO của MOVAH.",
-    story4: "Sudo, cũng học quản trị thông tin và đổi mới tại iU, là đồng sáng lập. Ba chúng tôi cùng nhau thành lập MOVAH.",
+    story4: "Sudo Genki, cũng học quản trị thông tin và đổi mới tại iU, là đồng sáng lập. Ba chúng tôi cùng nhau thành lập MOVAH.",
     story5:
       "Mỗi người chúng tôi có trải nghiệm và cách nghĩ khác nhau, nhưng cùng chung mong muốn tạo ra ý tưởng mới và những điều có ích cho xã hội. Vượt qua khác biệt về quốc tịch và văn hóa, chúng tôi muốn cùng nhau học hỏi, thử thách và trưởng thành, phát huy thế mạnh của nhau.",
     story6: "Câu chuyện của chúng tôi chỉ mới bắt đầu. Nhưng chúng tôi không chỉ nói về ước mơ — chúng tôi đang tự tay xây dựng tương lai.",

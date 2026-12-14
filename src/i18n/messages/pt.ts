@@ -243,7 +243,7 @@ const pt: PartialMessages = {
     story1: "Somos três estudantes da iU, a Universidade Profissional de Gestão da Informação e Inovação.",
     story2: "Biyack Bi Gwet Achille Florent é de Camarões, tem grande interesse por tecnologia, IA e negócios, e quer transformar ideias em serviços e negócios reais.",
     story3: "Furukawa Hayato encara novos desafios com paixão e é CEO da MOVAH.",
-    story4: "Sudo, que também estuda gestão da informação e inovação na iU, faz parte da equipe fundadora. Nós três fundamos a MOVAH juntos.",
+    story4: "Sudo Genki, que também estuda gestão da informação e inovação na iU, faz parte da equipe fundadora. Nós três fundamos a MOVAH juntos.",
     story5:
       "Cada um de nós tem experiências e formas de pensar diferentes, mas compartilhamos o mesmo desejo: criar novas ideias e coisas úteis para a sociedade. Além das diferenças de nacionalidade e cultura, queremos aprender, enfrentar desafios e crescer juntos, aproveitando os pontos fortes de cada um.",
     story6: "Nossa história está só começando. Mas não apenas falamos de sonhos — estamos construindo o futuro com nossas próprias mãos.",

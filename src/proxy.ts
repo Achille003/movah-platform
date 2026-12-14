@@ -3,7 +3,8 @@ import { ACCESS_COOKIE, accessCookie, accessToken, checkPassword, comingSoon, ha
 import { ADMIN_COOKIE, verifySession } from "@/lib/auth";
 
 // Pages toujours accessibles pendant le « Coming soon ».
-const OPEN = [/^\/coming-soon/, /^\/admin/, /^\/api\//, /^\/privacy/];
+// /partners reste ouvert : les constructeurs peuvent s'inscrire avant le lancement.
+const OPEN = [/^\/coming-soon/, /^\/admin/, /^\/api\//, /^\/privacy/, /^\/partners/];
 
 const isAdmin = (req: NextRequest) => {
   try {

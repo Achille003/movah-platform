@@ -44,6 +44,9 @@ export default async function ComingSoon({
         <p className="mt-2 text-sm text-white/50">
           Trailer house comparison platform — opening soon.
         </p>
+        <Link href="/partners" className="mt-10 rounded-full border border-white/30 px-5 py-2.5 text-sm font-bold hover:bg-white/10">
+          掲載をご希望のメーカー様はこちら →
+        </Link>
       </div>
 
       <footer className="flex flex-col items-center gap-2 pb-6 text-[11px] text-white/40">

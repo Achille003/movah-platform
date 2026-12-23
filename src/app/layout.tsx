@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 const okomito = localFont({
@@ -35,7 +36,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja" className={`${okomito.variable} ${notoSansJP.variable}`}>
-      <body className="flex min-h-screen flex-col">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        {children}
+        {/* Script molah.net demandé par l'équipe : chargé sur toutes les pages (layout racine). */}
+        <Script src="https://molah.net/t.js" data-site="dod_31a2b37abb1b" data-banner="true" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
